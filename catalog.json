@@ -1,0 +1,1694 @@
+[
+  {
+    "slug": "seekers-compass",
+    "collection": "independent",
+    "srcLang": "fa",
+    "langs": [
+      "en",
+      "fa",
+      "ar",
+      "ur",
+      "fr",
+      "es",
+      "pt",
+      "ru",
+      "zh",
+      "hi",
+      "ja",
+      "id"
+    ],
+    "titles": {
+      "en": "The Seeker's Compass: A Journey from the City of Abundance to Meaning",
+      "fa": "قطب‌نمای پرسشگر: سفری از شهرِ بی‌نیاز تا سرچشمهٔ معنا",
+      "ar": "بوصلة السائل: رحلة من مدينة الاكتفاء إلى ينبوع المعنى",
+      "ur": "متلاشی کا قطب نما: بے نیاز شہر سے سرچشمۂ معنی تک کا سفر",
+      "fr": "La Boussole du chercheur : Un voyage de la Cité de l'Abondance vers le sens",
+      "es": "La Brújula del Buscador: Un viaje desde la Ciudad de la Abundancia hacia el sentido",
+      "pt": "A Bússola do Buscador: Uma jornada da Cidade da Abundância ao sentido",
+      "ru": "Компас ищущего: Путешествие из Города Изобилия к истоку смысла",
+      "zh": "寻道者的罗盘：从丰足之城走向意义之源的旅程",
+      "hi": "जिज्ञासु का दिशानिर्देशक: परिपूर्ण नगर से अर्थ के स्रोत तक की यात्रा",
+      "ja": "探求者の羅針盤：満たされた都から意味の源泉への旅",
+      "id": "Kompas Sang Pencari: Perjalanan dari Kota Kelimpahan menuju Sumber Makna"
+    },
+    "titleEn": "The Seeker's Compass: A Journey from the City of Abundance to Meaning",
+    "titleOrig": "قطب‌نمای پرسشگر: سفری از شهرِ بی‌نیاز تا سرچشمهٔ معنا",
+    "author": "",
+    "volumes": 1,
+    "chapters": 15,
+    "words": 14942,
+    "rank": 0
+  },
+  {
+    "slug": "quran-karim",
+    "collection": "ghaemiyeh",
+    "srcLang": "ar",
+    "langs": [
+      "en",
+      "fa",
+      "ar",
+      "ur",
+      "fr",
+      "es",
+      "pt",
+      "ru",
+      "zh",
+      "hi",
+      "ja",
+      "id"
+    ],
+    "titles": {
+      "en": "Al-Quran al-Karim",
+      "ar": "قرآن كريم"
+    },
+    "titleEn": "Al-Quran al-Karim",
+    "titleOrig": "قرآن كريم",
+    "author": "جمعی از نویسندگان",
+    "volumes": 1,
+    "chapters": 116,
+    "words": 95105,
+    "rank": 1
+  },
+  {
+    "slug": "nahj-al-balagha",
+    "collection": "ghaemiyeh",
+    "srcLang": "ar",
+    "langs": [
+      "en",
+      "fa",
+      "ar",
+      "ur",
+      "fr",
+      "es",
+      "pt",
+      "ru",
+      "zh",
+      "hi",
+      "ja",
+      "id"
+    ],
+    "titles": {
+      "en": "Nahj al-Balagha",
+      "ar": "نهج البلاغه"
+    },
+    "titleEn": "Nahj al-Balagha",
+    "titleOrig": "نهج البلاغه",
+    "author": "جمعی از راویان",
+    "volumes": 1,
+    "chapters": 1058,
+    "words": 87433,
+    "rank": 2
+  },
+  {
+    "slug": "naghd-velayat-faghih",
+    "collection": "independent",
+    "srcLang": "fa",
+    "langs": [
+      "en",
+      "fa",
+      "ar",
+      "ur",
+      "fr",
+      "es",
+      "pt",
+      "ru",
+      "zh",
+      "hi",
+      "ja",
+      "id"
+    ],
+    "titles": {
+      "en": "A Critique of Wilayat al-Faqih",
+      "fa": "نقد ولایت فقیه",
+      "ar": "نقد ولاية الفقيه",
+      "ur": "ولایتِ فقیہ پر نقد",
+      "fr": "Critique de la wilâyat al-faqîh",
+      "es": "Crítica de la Wilayat al-Faqih",
+      "pt": "Crítica à Wilayat al-Faqih",
+      "ru": "Критика Вилайат-е Факих",
+      "zh": "法基赫监护批判",
+      "hi": "विलायत-ए-फ़क़ीह की आलोचना",
+      "ja": "ヴェラーヤテ・ファギーフ批判",
+      "id": "Kritik terhadap Wilayah Faqih"
+    },
+    "titleEn": "Critique of Wilayat al-Faqih",
+    "titleOrig": "نقد ولایت فقیه",
+    "author": "",
+    "volumes": 1,
+    "chapters": 28,
+    "words": 44361,
+    "rank": 3
+  },
+  {
+    "slug": "ruzshomar-fatimiyya",
+    "collection": "tarid",
+    "srcLang": "fa",
+    "langs": [
+      "en",
+      "fa",
+      "ar",
+      "ur",
+      "fr",
+      "es",
+      "pt",
+      "ru",
+      "zh",
+      "hi",
+      "ja",
+      "id"
+    ],
+    "titles": {
+      "en": "The Fatimiyya Day-by-Day Chronicle",
+      "fa": "روزشمار فاطمیه",
+      "ar": "روزنامة فاطمية",
+      "ur": "روز شمار فاطمیہ",
+      "fr": "Chronologie de la Fatimiyya",
+      "es": "Cronología de Fátima",
+      "pt": "Cronologia da Fāṭimiyya",
+      "ru": "Хронология Фатимии",
+      "zh": "法蒂玛纪念日日程",
+      "hi": "फ़ातिमिय्या का दिन-शुमार",
+      "ja": "ファーティミーヤの日めくり",
+      "id": "Kronologi Fathimiyah"
+    },
+    "titleEn": "Chronicle of Fatimiyya",
+    "titleOrig": "روزشمار فاطمیه",
+    "author": "",
+    "volumes": 1,
+    "chapters": 22,
+    "words": 11080,
+    "rank": 4
+  },
+  {
+    "slug": "ruzshomar-ghadir",
+    "collection": "tarid",
+    "srcLang": "fa",
+    "langs": [
+      "en",
+      "fa",
+      "ar",
+      "ur",
+      "fr",
+      "es",
+      "pt",
+      "ru",
+      "zh",
+      "hi",
+      "ja",
+      "id"
+    ],
+    "titles": {
+      "en": "The Day-by-Day Chronicle of Ghadir",
+      "fa": "روزشمار غدیر",
+      "ar": "يوميّات الغدير",
+      "ur": "روز شمارِ غدیر",
+      "fr": "Chronologie de Ghadir",
+      "es": "Cronología de Gadir",
+      "pt": "Cronologia de Ghadir",
+      "ru": "Хронология Гадира",
+      "zh": "盖迪尔日历",
+      "hi": "ग़दीर की दिन-शुमार",
+      "ja": "ガディールの日めくり",
+      "id": "Hitung Mundur Ghadir"
+    },
+    "titleEn": "Chronicle of Ghadir",
+    "titleOrig": "روزشمار غدیر",
+    "author": "",
+    "volumes": 1,
+    "chapters": 32,
+    "words": 13485,
+    "rank": 4
+  },
+  {
+    "slug": "takalif-al-anam",
+    "collection": "tarid",
+    "srcLang": "fa",
+    "langs": [
+      "en",
+      "fa",
+      "ar",
+      "ur",
+      "fr",
+      "es",
+      "pt",
+      "ru",
+      "zh",
+      "hi",
+      "ja",
+      "id"
+    ],
+    "titles": {
+      "en": "The Duties of Mankind in the Occultation of the Imam (may peace and blessings be upon him)",
+      "fa": "تکالیف الأنام فی غیبة الإمام (عليه الصلاة والسلام)",
+      "ar": "تکالیف الأنام فی غیبة الإمام (عليه الصلاة والسلام)",
+      "ur": "تکالیف الانام فی غیبۃ الامام (علیہ الصلاۃ والسلام)",
+      "fr": "Les devoirs des créatures durant l’occultation de l’Imam (que la prière et la paix soient sur lui)",
+      "es": "Los deberes de la gente en la Ocultación del Imam (paz sea sobre él)",
+      "pt": "Os Deveres das Pessoas durante a Ocultação do Imã (que as orações e a paz estejam sobre ele)",
+      "ru": "Обязанности людей в эпоху сокрытия Имама (мир ему и благословение)",
+      "zh": "众人在伊玛目(愿主赐他吉庆与平安)隐遁期间的义务",
+      "hi": "ग़ैबत-ए-इमाम (उन पर दुरूद और शांति हो) में लोगों के कर्तव्य",
+      "ja": "イマーム(祈りと平安あれ)の隠れにおける人々の義務",
+      "id": "Kewajiban-Kewajiban Manusia pada Masa Kegaiban Imam (semoga salawat dan salam atasnya)"
+    },
+    "titleEn": "Duties of Humankind During the Occultation of the Imam",
+    "titleOrig": "تکالیف الأنام فی غیبة الإمام (عليه الصلاة والسلام)",
+    "author": "",
+    "volumes": 1,
+    "chapters": 14,
+    "words": 4258,
+    "rank": 4
+  },
+  {
+    "slug": "ghesse-shab",
+    "collection": "tarid",
+    "srcLang": "fa",
+    "langs": [
+      "en",
+      "fa",
+      "ar",
+      "ur",
+      "fr",
+      "es",
+      "pt",
+      "ru",
+      "zh",
+      "hi",
+      "ja",
+      "id"
+    ],
+    "titles": {
+      "en": "The Night's Tale: The Account of the Usurpation of Wilayah at Saqifah",
+      "fa": "قصهٔ شب: ماجرای غصب ولایت در سقیفه",
+      "ar": "قصّة الليل: واقعة غصب الولاية في السقيفة",
+      "ur": "شب کی داستان: سقیفہ میں ولایت کے غصب کا ماجرا",
+      "fr": "Le récit de la nuit : l'histoire de l'usurpation de la wilaya à Saqifa",
+      "es": "Relato de la noche: el episodio de la usurpación de la wilāya en Saqīfa",
+      "pt": "História da Noite: O Episódio da Usurpação do Wilayat em Saqifa",
+      "ru": "Рассказ ночи: история узурпации вилайата в Сакифе",
+      "zh": "夜话：萨基法篡夺监护权之始末",
+      "hi": "रात की कथा: सक़ीफ़ा में विलायत के ग़सब का वृत्तांत",
+      "ja": "夜の物語：サキーファにおけるヴィラーヤト簒奪の出来事",
+      "id": "Kisah Malam: Peristiwa Perampasan Wilayah di Saqifah"
+    },
+    "titleEn": "Ghesse-ye Shab (Night's Tale: Events of Saqifah)",
+    "titleOrig": "قصهٔ شب: ماجرای غصب ولایت در سقیفه",
+    "author": "",
+    "volumes": 1,
+    "chapters": 44,
+    "words": 27089,
+    "rank": 4
+  },
+  {
+    "slug": "imam-zaman-va-shaykh-mufid",
+    "collection": "tarid",
+    "srcLang": "fa",
+    "langs": [
+      "en",
+      "fa",
+      "ar",
+      "ur",
+      "fr",
+      "es",
+      "pt",
+      "ru",
+      "zh",
+      "hi",
+      "ja",
+      "id"
+    ],
+    "titles": {
+      "en": "Imam al-Zaman (peace be upon him) and Shaykh al-Mufid (may God be pleased with him)",
+      "fa": "امام زمان (علیه السلام) و شیخ مفید (رضوان الله علیه)",
+      "ar": "الإمام الزمان (عليه السلام) والشيخ المفيد (رضوان الله عليه)",
+      "ur": "امام زمان (علیہ السلام) اور شیخ مفید (رضوان الله علیہ)",
+      "fr": "L’Imam du Temps (paix sur lui) et le Cheikh al-Mufîd (que Dieu l’agrée)",
+      "es": "El Imam de la Era (paz sea sobre él) y el Sheij Mufid (que Dios esté complacido con él)",
+      "pt": "O Imam do Tempo (que a paz esteja sobre ele) e o Sheikh Mufid (que Deus esteja satisfeito com ele)",
+      "ru": "Имам времени (мир ему) и шейх Муфид (да будет доволен им Бог)",
+      "zh": "时代的伊玛目(愿主赐他平安)与谢赫穆菲德(愿主喜悦他)",
+      "hi": "इमाम ज़मान (उन पर शांति हो) और शैख़ मुफीद (रज़वानुल्लाह अलैह)",
+      "ja": "イマーム・ザマーン(平安あれ)とシャイフ・ムフィード(神よ彼に御満悦あれ)",
+      "id": "Imam Zaman (semoga damai atasnya) dan Syekh Mufid (semoga Allah meridainya)"
+    },
+    "titleEn": "Imam al-Mahdi and Shaykh al-Mufid",
+    "titleOrig": "امام زمان (علیه السلام) و شیخ مفید (رضوان الله علیه)",
+    "author": "",
+    "volumes": 1,
+    "chapters": 19,
+    "words": 21866,
+    "rank": 4
+  },
+  {
+    "slug": "mahdi-az-didgah-masumin",
+    "collection": "tarid",
+    "srcLang": "fa",
+    "langs": [
+      "en",
+      "fa",
+      "ar",
+      "ur",
+      "fr",
+      "es",
+      "pt",
+      "ru",
+      "zh",
+      "hi",
+      "ja",
+      "id"
+    ],
+    "titles": {
+      "en": "The Promised Mahdi (may God hasten his relief) from the Perspective of the Infallibles (peace be upon them)",
+      "fa": "مهدی موعود (عجل الله فرجه) از دیدگاه معصومین (علیهم السلام)",
+      "ar": "المهدي الموعود (عجل الله فرجه) من منظور المعصومين (عليهم السلام)",
+      "ur": "مہدیِ موعود (عجل اللہ فرجہ) معصومین (علیہم السلام) کی نظر میں",
+      "fr": "Le Mahdi promis (que Dieu hâte son avènement) du point de vue des Infaillibles (paix sur eux)",
+      "es": "El Mahdi prometido (que Dios apresure su aparición) desde la perspectiva de los Infalibles (paz sea sobre ellos)",
+      "pt": "O Mahdi prometido (que Deus apresse o seu alívio) sob a ótica dos Infallíveis (que a paz esteja sobre eles)",
+      "ru": "Обетованный Махди (да ускорит Бог его явление) с точки зрения Непорочных (мир им)",
+      "zh": "被应许的马赫迪(愿主加速其显现)在无谬者(愿主赐他们平安)视角下",
+      "hi": "महदी मौऊद (अल्लाह उनके प्रकटीकरण को शीघ्र करे) मासूमीन (उन पर शांति हो) की दृष्टि से",
+      "ja": "無謬なる方々(彼らに平安あれ)の視点から見た約束されたマフディー(神よ、その顕現を早めたまえ)",
+      "id": "Mahdi yang Dijanjikan (semoga Allah mempercepat kemunculannya) dari Sudut Pandang Para Ma'shum (semoga damai atas mereka)"
+    },
+    "titleEn": "Imam al-Mahdi from the Perspective of the Infallibles",
+    "titleOrig": "مهدی موعود (عجل الله فرجه) از دیدگاه معصومین (علیهم السلام)",
+    "author": "",
+    "volumes": 1,
+    "chapters": 15,
+    "words": 39876,
+    "rank": 4
+  },
+  {
+    "slug": "marifat-imam-ziyarat-al-yasin",
+    "collection": "tarid",
+    "srcLang": "fa",
+    "langs": [
+      "en",
+      "fa",
+      "ar",
+      "ur",
+      "fr",
+      "es",
+      "pt",
+      "ru",
+      "zh",
+      "hi",
+      "ja",
+      "id"
+    ],
+    "titles": {
+      "en": "Knowledge of the Imam of the Time (peace be upon him) in Ziyarat Al Yasin",
+      "fa": "معرفت امام زمان (علیه السلام) در زیارت آل یاسین",
+      "ar": "معرفة الإمام الزمان (عليه السلام) في زيارة آل ياسين",
+      "ur": "معرفتِ امامِ زمان (علیہ السلام) در زیارتِ آلِ یاسین",
+      "fr": "La connaissance de l'Imam du Temps (paix sur lui) dans la Ziyarat Al Yasin",
+      "es": "El conocimiento del Imam del Tiempo (paz sea sobre él) en la Ziyarat Al Yasin",
+      "pt": "O conhecimento do Imam do Tempo (que a paz esteja sobre ele) na Ziyarat Al Yasin",
+      "ru": "Познание Имама эпохи (мир ему) в Зиярат Аль Ясин",
+      "zh": "在亚辛家族朝圣辞中认识时代伊玛目(愿主赐他平安)",
+      "hi": "इमाम ज़मान (उन पर शांति हो) की मारिफ़त ज़ियारत आले यासीन में",
+      "ja": "ズィヤーラト・アール・ヤーシーンにおける時代のイマーム(平安あれ)の識知",
+      "id": "Pengenalan Imam Zaman (semoga damai atasnya) dalam Ziarah Al Yasin"
+    },
+    "titleEn": "Knowledge of Imam al-Mahdi in Ziyarat Al-Yasin",
+    "titleOrig": "معرفت امام زمان (علیه السلام) در زیارت آل یاسین",
+    "author": "",
+    "volumes": 1,
+    "chapters": 135,
+    "words": 40165,
+    "rank": 4
+  },
+  {
+    "slug": "asami-va-alqab-imam-asr",
+    "collection": "tarid",
+    "srcLang": "fa",
+    "langs": [
+      "en",
+      "fa",
+      "ar",
+      "ur",
+      "fr",
+      "es",
+      "pt",
+      "ru",
+      "zh",
+      "hi",
+      "ja",
+      "id"
+    ],
+    "titles": {
+      "en": "The Names and Titles of His Holiness the Wali al-Amr, the Imam of the Age (may God hasten his relief)",
+      "fa": "اسامی و القاب حضرت ولیّ امر، امام عصر (عجل الله فرجه)",
+      "ar": "أسماء وألقاب حضرة وليّ الأمر، إمام العصر (عجل الله فرجه)",
+      "ur": "حضرت ولیِ امر، امامِ عصر (عجل اللہ فرجہ) کے اسماء و القاب",
+      "fr": "Noms et titres de Son Éminence le Wali al-Amr, l'Imam de l'Époque (que Dieu hâte sa délivrance)",
+      "es": "Nombres y títulos de Su Santidad el Walī al-Amr, el Imām de la Era (que Dios apresure su reaparición)",
+      "pt": "Nomes e títulos de Sua Santidade o Wali al-Amr, o Imam da Era (que Deus apresse o seu alívio)",
+      "ru": "Имена и титулы Его Светлости Вали-е Амра, Имама эпохи (да ускорит Аллах его явление)",
+      "zh": "尊贵的监护者、时代伊玛目(愿主速显其拯救)的尊名与尊号",
+      "hi": "हज़रत वली-ए-अम्र, इमाम-ए-ज़मान (अल्लाह उनके प्रादुर्भाव को शीघ्र करे) के नाम और उपाधियाँ",
+      "ja": "ご命令の守護者、時代のイマーム(神よ、その出現を早め給え)の御名と尊称",
+      "id": "Nama-nama dan gelar-gelar Hadhrat Wali al-Amr, Imam Zaman (semoga Allah menyegerakan kemunculannya)"
+    },
+    "titleEn": "Names and Titles of Imam al-Asr",
+    "titleOrig": "اسامی و القاب حضرت ولیّ امر، امام عصر (عجل الله فرجه)",
+    "author": "",
+    "volumes": 1,
+    "chapters": 64,
+    "words": 7107,
+    "rank": 4
+  },
+  {
+    "slug": "zarurat-marifat-imam",
+    "collection": "tarid",
+    "srcLang": "fa",
+    "langs": [
+      "en",
+      "fa",
+      "ar",
+      "ur",
+      "fr",
+      "es",
+      "pt",
+      "ru",
+      "zh",
+      "hi",
+      "ja",
+      "id"
+    ],
+    "titles": {
+      "en": "The Necessity of Knowing the Imam (Imamology)",
+      "fa": "ضرورت معرفت امام (امام‌شناسی)",
+      "ar": "ضرورة معرفة الإمام (علم الإمام)",
+      "ur": "معرفتِ امام کی ضرورت (امام شناسی)",
+      "fr": "Nécessité de la connaissance de l'Imam (Imamologie)",
+      "es": "La necesidad del conocimiento del Imam (Imamología)",
+      "pt": "A Necessidade do Conhecimento do Imam (Imamologia)",
+      "ru": "Необходимость познания имама (имамоведение)",
+      "zh": "认识伊玛目的必要性(伊玛目学)",
+      "hi": "इमाम की पहचान की आवश्यकता (इमाम-शिनासी)",
+      "ja": "イマームの認識の必要性(イマーム学)",
+      "id": "Keharusan makrifat Imam (Pengenalan Imam)"
+    },
+    "titleEn": "Necessity of Knowing the Imam (Imamology)",
+    "titleOrig": "ضرورت معرفت امام (امام‌شناسی)",
+    "author": "",
+    "volumes": 1,
+    "chapters": 126,
+    "words": 77478,
+    "rank": 4
+  },
+  {
+    "slug": "simaye-mahdi-dar-quran",
+    "collection": "tarid",
+    "srcLang": "fa",
+    "langs": [
+      "en",
+      "fa",
+      "ar",
+      "ur",
+      "fr",
+      "es",
+      "pt",
+      "ru",
+      "zh",
+      "hi",
+      "ja",
+      "id"
+    ],
+    "titles": {
+      "en": "The Countenance of the Promised Mahdi (peace be upon him) in the Holy Qur'an",
+      "fa": "سیمای مهدی موعود (علیه السلام) در قرآن",
+      "ar": "سیماء مهدی الموعود (علیه السلام) في القرآن",
+      "ur": "سیمائے مہدی موعود (علیہ السلام) در قرآن کریم",
+      "fr": "La figure du Mahdi Promis (paix sur lui) dans le Saint Coran",
+      "es": "La imagen del Mahdi Prometido (paz sea sobre él) en el Sagrado Corán",
+      "pt": "A Fisionomia do Mahdi Prometido (que a paz esteja sobre ele) no Sagrado Alcorão",
+      "ru": "Облик Махди Обетованного (мир ему) в Священном Коране",
+      "zh": "古兰经中被应许的马赫迪(愿主赐他平安)的面貌",
+      "hi": "पवित्र क़ुरान में मओऊद महदी (उन पर शांति हो) की रूपरेखा",
+      "ja": "約束されたマフディー(平安あれ)の聖クルアーンにおける相貌",
+      "id": "Rupa Mahdi yang Dijanjikan (semoga damai atasnya) dalam Al-Qur'an"
+    },
+    "titleEn": "Portrait of the Promised Mahdi in the Qur'an",
+    "titleOrig": "سیمای مهدی موعود (علیه السلام) در قرآن",
+    "author": "",
+    "volumes": 1,
+    "chapters": 72,
+    "words": 18187,
+    "rank": 4
+  },
+  {
+    "slug": "sharh-ziyarat-ashura",
+    "collection": "tarid",
+    "srcLang": "fa",
+    "langs": [
+      "en",
+      "fa",
+      "ar",
+      "ur",
+      "fr",
+      "es",
+      "pt",
+      "ru",
+      "zh",
+      "hi",
+      "ja",
+      "id"
+    ],
+    "titles": {
+      "en": "An Exposition and Examination of Ziyarat 'Ashura'",
+      "fa": "شرح و بررسی زیارت عاشورا",
+      "ar": "شرحٌ وبحثٌ في زيارة عاشوراء",
+      "ur": "زیارتِ عاشورا کی شرح و تحقیق",
+      "fr": "Commentaire et examen de la Ziyârat 'Âshûrâ'",
+      "es": "Explicación y análisis de la Ziyarat 'Ashura",
+      "pt": "Comentário e Exame da Ziarat Ashura",
+      "ru": "Толкование и исследование зиярата Ашура",
+      "zh": "《阿舒拉谒词》解说与研析",
+      "hi": "ज़ियारत-ए-आशूरा की व्याख्या और समीक्षा",
+      "ja": "ズィヤーラ・アーシューラーの解説と考察",
+      "id": "Syarah dan Telaah atas Ziarah Asyura"
+    },
+    "titleEn": "Sharh va Barresi-ye Ziyarat Ashura (Commentary on Ziyarat Ashura)",
+    "titleOrig": "شرح و بررسی زیارت عاشورا",
+    "author": "",
+    "volumes": 1,
+    "chapters": 36,
+    "words": 65615,
+    "rank": 4
+  },
+  {
+    "slug": "faryad-dadkhahi-khutba-fadak",
+    "collection": "tarid",
+    "srcLang": "fa",
+    "langs": [
+      "en",
+      "fa",
+      "ar",
+      "ur",
+      "fr",
+      "es",
+      "pt",
+      "ru",
+      "zh",
+      "hi",
+      "ja",
+      "id"
+    ],
+    "titles": {
+      "en": "The Cry for Redress of the Lady of Paradise in the Sermon of Fadak (Together with the Text and Translation of the Sermon of Fadak)",
+      "fa": "فریاد دادخواهی بانوی بهشت در خطبه فدکیّه (به همراه متن و ترجمهٔ خطبهٔ فدک)",
+      "ar": "صرخة استغاثة سيدة الجنة في الخطبة الفدكية (مع نص الخطبة الفدكية وترجمتها)",
+      "ur": "بانویِ بہشت کی خطبۂ فدکیہ میں فریادِ دادخواہی (خطبۂ فدک کے متن و ترجمہ کے ساتھ)",
+      "fr": "Le cri de revendication de la Dame du Paradis dans le sermon de Fadak (avec le texte et la traduction du sermon de Fadak)",
+      "es": "El clamor de reivindicación de la Dama del Paraíso en el Sermón de Fadak (junto con el texto y la traducción del Sermón de Fadak)",
+      "pt": "O Clamor por Justiça da Senhora do Paraíso no Sermão de Fadak (acompanhado do texto e da tradução do Sermão de Fadak)",
+      "ru": "Вопль правдоискательства Госпожи Рая в Фадакийской проповеди (вместе с текстом и переводом проповеди Фадак)",
+      "zh": "天园贵妇在法达克演讲中的伸冤呐喊(附法达克演讲原文与译文)",
+      "hi": "जन्नत की महिला का ख़ुत्बा-ए-फ़दकिया में न्याय की पुकार (ख़ुत्बा-ए-फ़दक के मूलपाठ और अनुवाद सहित)",
+      "ja": "楽園の貴婦人のファダク説教における正義の叫び(ファダク説教の本文と訳を付す)",
+      "id": "Seruan Tuntutan Keadilan Nyonya Surga dalam Khutbah Fadakiyyah (Beserta Teks dan Terjemahan Khutbah Fadak)"
+    },
+    "titleEn": "The Cry for Justice in the Sermon of Fadak",
+    "titleOrig": "فریاد دادخواهی بانوی بهشت در خطبه فدکیّه (به همراه متن و ترجمهٔ خطبهٔ فدک)",
+    "author": "",
+    "volumes": 1,
+    "chapters": 47,
+    "words": 18475,
+    "rank": 4
+  },
+  {
+    "slug": "tarikh-pormajaraye-hadith",
+    "collection": "tarid",
+    "srcLang": "fa",
+    "langs": [
+      "en",
+      "fa",
+      "ar",
+      "ur",
+      "fr",
+      "es",
+      "pt",
+      "ru",
+      "zh",
+      "hi",
+      "ja",
+      "id"
+    ],
+    "titles": {
+      "en": "The Eventful History of the Hadith through the Passage of Time",
+      "fa": "تاریخ پرماجرای حدیث در گذر زمان",
+      "ar": "تاريخ حدیث الحافل بالأحداث عبر الزمان",
+      "ur": "زمان کے گذر میں حدیث کی پُرماجرا تاریخ",
+      "fr": "L’histoire mouvementée du hadith au fil du temps",
+      "es": "La accidentada historia del hadiz a través del tiempo",
+      "pt": "A história acidentada do hadith ao longo do tempo",
+      "ru": "Событийная история хадиса в ходе времени",
+      "zh": "圣训在岁月流转中的多舛历程",
+      "hi": "समय के प्रवाह में हदीस का घटनापूर्ण इतिहास",
+      "ja": "時の経過におけるハディースの波乱に満ちた歴史",
+      "id": "Sejarah hadis yang sarat peristiwa dalam lintasan zaman"
+    },
+    "titleEn": "The Eventful History of Hadith Through Time",
+    "titleOrig": "تاریخ پرماجرای حدیث در گذر زمان",
+    "author": "",
+    "volumes": 1,
+    "chapters": 16,
+    "words": 4107,
+    "rank": 4
+  },
+  {
+    "slug": "hadaf-sayyid-al-shuhada",
+    "collection": "tarid",
+    "srcLang": "fa",
+    "langs": [
+      "en",
+      "fa",
+      "ar",
+      "ur",
+      "fr",
+      "es",
+      "pt",
+      "ru",
+      "zh",
+      "hi",
+      "ja",
+      "id"
+    ],
+    "titles": {
+      "en": "The Objective of His Holiness Sayyid al-Shuhada (peace be upon him) in Departing from Mecca and Proceeding toward Kufa",
+      "fa": "هدف حضرت سیدالشهداء (علیه السلام) از خروج از مکه و حرکت به سوی کوفه",
+      "ar": "هدف سيّد الشهداء (عليه السلام) من الخروج من مكة والتحرّك نحو الكوفة",
+      "ur": "حضرت سید الشہداء (علیہ السلام) کا مکہ سے خروج اور کوفہ کی طرف حرکت کا مقصد",
+      "fr": "L’objectif de Sayyid al-Shuhada (paix sur lui) dans son départ de La Mecque et sa marche vers Koufa",
+      "es": "El objetivo del Señor de los Mártires (paz sea sobre él) al salir de La Meca y dirigirse hacia Kufa",
+      "pt": "O objetivo de Sua Senhoria, o Senhor dos Mártires (que a paz esteja sobre ele), ao sair de Meca e dirigir-se para Kufa",
+      "ru": "Цель Его Светлости Господина мучеников (мир ему) в выходе из Мекки и движении в сторону Куфы",
+      "zh": "殉道者之主(愿主赐他平安)离开麦加并前往库法的目的",
+      "hi": "हज़रत सय्यदुश-शुहदा (उन पर शांति हो) का मक्का से प्रस्थान और कूफ़ा की ओर बढ़ने का उद्देश्य",
+      "ja": "殉教者の主(平安あれ)がマッカを出立しクーファへ向かわれた目的",
+      "id": "Tujuan Sayyidusy Syuhada (semoga damai atasnya) keluar dari Makkah dan bergerak menuju Kufah"
+    },
+    "titleEn": "The Objective of Imam al-Husayn's Departure from Mecca toward Kufa",
+    "titleOrig": "هدف حضرت سیدالشهداء (علیه السلام) از خروج از مکه و حرکت به سوی کوفه",
+    "author": "",
+    "volumes": 1,
+    "chapters": 50,
+    "words": 30709,
+    "rank": 4
+  },
+  {
+    "slug": "shia-dar-doran-ghaybat",
+    "collection": "tarid",
+    "srcLang": "fa",
+    "langs": [
+      "en",
+      "fa",
+      "ar",
+      "ur",
+      "fr",
+      "es",
+      "pt",
+      "ru",
+      "zh",
+      "hi",
+      "ja",
+      "id"
+    ],
+    "titles": {
+      "en": "Shi'ism in the Era of Occultation: The Shi'a, Incompatible with Governments",
+      "fa": "شیعه در دوران غیبت: شیعیان، ناسازگار با حکومت‌ها",
+      "ar": "الشيعة في عصر الغيبة: الشيعة، غير المتوافقة مع الحكومات",
+      "ur": "شیعہ در دورانِ غیبت: شیعیان، حکومتوں سے ناسازگار",
+      "fr": "La chi'a à l'époque de l'Occultation : les chiites, en dissidence avec les gouvernements",
+      "es": "La Shía en la era de la ocultación: los shiíes, incompatibles con los gobiernos",
+      "pt": "Os Xiitas na Era da Ocultação: Xiitas, em Desacordo com os Governos",
+      "ru": "Шииты в эпоху сокрытия: шииты, несовместимые с правительствами",
+      "zh": "隐遁时代的什叶派：什叶派，与诸政权不相容",
+      "hi": "ग़ैबत के दौर में शिया: शिया, सरकारों के साथ असंगत",
+      "ja": "隠蔽の時代におけるシーア：シーア派は諸政権と相容れない",
+      "id": "Syi'ah di Era Kegaiban: Kaum Syi'ah, Tidak Selaras dengan Pemerintahan-Pemerintahan"
+    },
+    "titleEn": "The Shia in the Era of Occultation",
+    "titleOrig": "شیعه در دوران غیبت: شیعیان، ناسازگار با حکومت‌ها",
+    "author": "",
+    "volumes": 1,
+    "chapters": 29,
+    "words": 33926,
+    "rank": 4
+  },
+  {
+    "slug": "ba-saheb-quran-dar-bahar-quran",
+    "collection": "tarid",
+    "srcLang": "fa",
+    "langs": [
+      "en",
+      "fa",
+      "ar",
+      "ur",
+      "fr",
+      "es",
+      "pt",
+      "ru",
+      "zh",
+      "hi",
+      "ja",
+      "id"
+    ],
+    "titles": {
+      "en": "With the Master of the Holy Qur'an in the Spring of the Holy Qur'an: 30 Parts of the Holy Qur'an and Mahdavi Allusions",
+      "fa": "با صاحب قرآن در بهار قرآن: ۳۰ جزء قرآن و اشارات مهدوی",
+      "ar": "مع صاحب القرآن في ربيع القرآن: ۳۰ جزءاً من القرآن وإشارات مهدوية",
+      "ur": "صاحبِ قرآن کے ساتھ بہارِ قرآن میں: قرآن کریم کے ۳۰ پارے اور مہدوی اشارات",
+      "fr": "Avec le maître du Saint Coran au printemps du Saint Coran : les 30 parties du Saint Coran et les indications mahdawies",
+      "es": "Con el poseedor del Sagrado Corán en la primavera del Sagrado Corán: 30 partes del Sagrado Corán e indicaciones sobre el Mahdí",
+      "pt": "Com o Senhor do Sagrado Alcorão na Primavera do Sagrado Alcorão: os 30 Juz’ do Sagrado Alcorão e as Indicações Mahdistas",
+      "ru": "С обладателем Священного Корана в весну Священного Корана: 30 джузов Священного Корана и указания на Махди",
+      "zh": "与古兰经之主同游古兰经之春：古兰经30卷及其迈赫迪征兆",
+      "hi": "पवित्र क़ुरान के स्वामी के साथ पवित्र क़ुरान की बहार में: 30 हिस्से पवित्र क़ुरान और महदवी संकेत",
+      "ja": "聖クルアーンの主とともに、聖クルアーンの春において：聖クルアーンの30のジュズとマフディーに関する示唆",
+      "id": "Bersama Pemilik Al-Qur'an di Musim Semi Al-Qur'an: 30 Juz Al-Qur'an dan Isyarat-Isyarat Mahdawi"
+    },
+    "titleEn": "With the Master of the Qur'an in the Spring of the Qur'an (30 Juz)",
+    "titleOrig": "با صاحب قرآن در بهار قرآن: ۳۰ جزء قرآن و اشارات مهدوی",
+    "author": "",
+    "volumes": 1,
+    "chapters": 30,
+    "words": 13373,
+    "rank": 4
+  },
+  {
+    "slug": "abaqat-al-anvar",
+    "collection": "ghaemiyeh",
+    "srcLang": "fa",
+    "langs": [
+      "fa"
+    ],
+    "titles": {
+      "en": "Abaqat al-Anvar",
+      "fa": "عبقات الانوار في امامه الائمه الاطهار"
+    },
+    "titleEn": "Abaqat al-Anvar",
+    "titleOrig": "عبقات الانوار في امامه الائمه الاطهار",
+    "author": "حامدحسین موسوی نیشابوری هندی لكهنوی",
+    "volumes": 1,
+    "chapters": 82,
+    "words": 3477679,
+    "rank": 5
+  },
+  {
+    "slug": "al-burhan-fi-tafsir-al-quran",
+    "collection": "ghaemiyeh",
+    "srcLang": "ar",
+    "langs": [
+      "ar"
+    ],
+    "titles": {
+      "en": "Al-Burhan fi Tafsir al-Quran",
+      "ar": "البرهان في تفسير القرآن"
+    },
+    "titleEn": "Al-Burhan fi Tafsir al-Quran",
+    "titleOrig": "البرهان في تفسير القرآن",
+    "author": "هاشم بن سلیمان بحرانی",
+    "volumes": 5,
+    "chapters": 119,
+    "words": 1672615,
+    "rank": 5
+  },
+  {
+    "slug": "al-ghadir",
+    "collection": "ghaemiyeh",
+    "srcLang": "ar",
+    "langs": [
+      "ar"
+    ],
+    "titles": {
+      "en": "Al-Ghadir",
+      "ar": "الغدير"
+    },
+    "titleEn": "Al-Ghadir",
+    "titleOrig": "الغدير",
+    "author": "عبدالحسین امینی ( علامه امینی )",
+    "volumes": 12,
+    "chapters": 717,
+    "words": 1416519,
+    "rank": 5
+  },
+  {
+    "slug": "al-ihtijaj",
+    "collection": "ghaemiyeh",
+    "srcLang": "ar",
+    "langs": [
+      "ar"
+    ],
+    "titles": {
+      "en": "Al-Ihtijaj",
+      "ar": "الإحتجاج"
+    },
+    "titleEn": "Al-Ihtijaj",
+    "titleOrig": "الإحتجاج",
+    "author": "ابومنصور احمد بن علی طبرسی ( صاحب احتجاج )",
+    "volumes": 2,
+    "chapters": 541,
+    "words": 190235,
+    "rank": 5
+  },
+  {
+    "slug": "al-irshad",
+    "collection": "ghaemiyeh",
+    "srcLang": "ar",
+    "langs": [
+      "ar"
+    ],
+    "titles": {
+      "en": "Al-Irshad",
+      "ar": "الإرش‍اد ف‍ي م‍ع‍رف‍ة ح‍ج‍ج‌ ال‍ل‍ه‌ ع‍ل‍ی‌ ال‍ع‍ب‍اد"
+    },
+    "titleEn": "Al-Irshad",
+    "titleOrig": "الإرش‍اد ف‍ي م‍ع‍رف‍ة ح‍ج‍ج‌ ال‍ل‍ه‌ ع‍ل‍ی‌ ال‍ع‍ب‍اد",
+    "author": "محمد بن  محمد بن نعمان شیخ مفید",
+    "volumes": 2,
+    "chapters": 114,
+    "words": 155869,
+    "rank": 5
+  },
+  {
+    "slug": "al-istibsar",
+    "collection": "ghaemiyeh",
+    "srcLang": "ar",
+    "langs": [
+      "ar"
+    ],
+    "titles": {
+      "en": "Al-Istibsar",
+      "ar": "الاستبصار"
+    },
+    "titleEn": "Al-Istibsar",
+    "titleOrig": "الاستبصار",
+    "author": "محمد بن حسن شیخ طوسی ( شیخ الطائفه )",
+    "volumes": 4,
+    "chapters": 30,
+    "words": 398386,
+    "rank": 5
+  },
+  {
+    "slug": "al-kafi",
+    "collection": "ghaemiyeh",
+    "srcLang": "ar",
+    "langs": [
+      "ar"
+    ],
+    "titles": {
+      "en": "Al-Kafi",
+      "ar": "الكافي"
+    },
+    "titleEn": "Al-Kafi",
+    "titleOrig": "الكافي",
+    "author": "محمد بن یعقوب شیخ كلینی",
+    "volumes": 9,
+    "chapters": 1676,
+    "words": 1244463,
+    "rank": 5
+  },
+  {
+    "slug": "al-luhuf",
+    "collection": "ghaemiyeh",
+    "srcLang": "ar",
+    "langs": [
+      "ar"
+    ],
+    "titles": {
+      "en": "Al-Luhuf",
+      "ar": "اللهوف علی قتلی الطفوف : یا آهی سوزان بر مزار شهیدان"
+    },
+    "titleEn": "Al-Luhuf",
+    "titleOrig": "اللهوف علی قتلی الطفوف : یا آهی سوزان بر مزار شهیدان",
+    "author": "سید رضی الدین علی بن موسی بن طاووس ابن طاووس",
+    "volumes": 1,
+    "chapters": 13,
+    "words": 59164,
+    "rank": 5
+  },
+  {
+    "slug": "al-lumaa-al-dimashqiya",
+    "collection": "ghaemiyeh",
+    "srcLang": "ar",
+    "langs": [
+      "ar"
+    ],
+    "titles": {
+      "en": "Al-Lumaa al-Dimashqiya",
+      "ar": "اللمعة الدمشقية"
+    },
+    "titleEn": "Al-Lumaa al-Dimashqiya",
+    "titleOrig": "اللمعة الدمشقية",
+    "author": "شمس الدین محمد بن مكی شهید اول",
+    "volumes": 1,
+    "chapters": 55,
+    "words": 42790,
+    "rank": 5
+  },
+  {
+    "slug": "al-mazar",
+    "collection": "ghaemiyeh",
+    "srcLang": "ar",
+    "langs": [
+      "ar"
+    ],
+    "titles": {
+      "en": "Al-Mazar",
+      "ar": "المزار"
+    },
+    "titleEn": "Al-Mazar",
+    "titleOrig": "المزار",
+    "author": "شمس الدین محمد بن مكی شهید اول",
+    "volumes": 1,
+    "chapters": 86,
+    "words": 38080,
+    "rank": 5
+  },
+  {
+    "slug": "al-muqni",
+    "collection": "ghaemiyeh",
+    "srcLang": "ar",
+    "langs": [
+      "ar"
+    ],
+    "titles": {
+      "en": "Al-Muqni",
+      "ar": "المقنعه"
+    },
+    "titleEn": "Al-Muqni",
+    "titleOrig": "المقنعه",
+    "author": "محمد بن  محمد بن نعمان شیخ مفید",
+    "volumes": 1,
+    "chapters": 385,
+    "words": 138914,
+    "rank": 5
+  },
+  {
+    "slug": "al-sahifa-al-sajjadiya",
+    "collection": "ghaemiyeh",
+    "srcLang": "ar",
+    "langs": [
+      "ar"
+    ],
+    "titles": {
+      "en": "Al-Sahifa al-Sajjadiya",
+      "ar": "الصحيفة السجادية الكاملة من أدعیة الإمام زین العابدین عليه السلام"
+    },
+    "titleEn": "Al-Sahifa al-Sajjadiya",
+    "titleOrig": "الصحيفة السجادية الكاملة من أدعیة الإمام زین العابدین عليه السلام",
+    "author": "جمعی از راویان",
+    "volumes": 1,
+    "chapters": 92,
+    "words": 29865,
+    "rank": 5
+  },
+  {
+    "slug": "al-tawhid",
+    "collection": "ghaemiyeh",
+    "srcLang": "ar",
+    "langs": [
+      "ar"
+    ],
+    "titles": {
+      "en": "Al-Tawhid",
+      "ar": "التوحيد"
+    },
+    "titleEn": "Al-Tawhid",
+    "titleOrig": "التوحيد",
+    "author": "محمد بن علی بن بابویه شیخ صدوق",
+    "volumes": 1,
+    "chapters": 73,
+    "words": 113132,
+    "rank": 5
+  },
+  {
+    "slug": "al-udda-fi-usul-al-fiqh",
+    "collection": "ghaemiyeh",
+    "srcLang": "ar",
+    "langs": [
+      "ar"
+    ],
+    "titles": {
+      "en": "Al-Udda fi Usul al-Fiqh",
+      "ar": "العده  في  اصول  الفقه"
+    },
+    "titleEn": "Al-Udda fi Usul al-Fiqh",
+    "titleOrig": "العده  في  اصول  الفقه",
+    "author": "محمد بن حسن شیخ طوسی ( شیخ الطائفه )",
+    "volumes": 1,
+    "chapters": 18,
+    "words": 134977,
+    "rank": 5
+  },
+  {
+    "slug": "amali-al-mufid",
+    "collection": "ghaemiyeh",
+    "srcLang": "ar",
+    "langs": [
+      "ar"
+    ],
+    "titles": {
+      "en": "Amali al-Mufid",
+      "ar": "امالي المفيد"
+    },
+    "titleEn": "Amali al-Mufid",
+    "titleOrig": "امالي المفيد",
+    "author": "محمد بن  محمد بن نعمان شیخ مفید",
+    "volumes": 1,
+    "chapters": 44,
+    "words": 56340,
+    "rank": 5
+  },
+  {
+    "slug": "amali-al-tusi",
+    "collection": "ghaemiyeh",
+    "srcLang": "ar",
+    "langs": [
+      "ar"
+    ],
+    "titles": {
+      "en": "Amali al-Tusi",
+      "ar": "امالي الطوسي"
+    },
+    "titleEn": "Amali al-Tusi",
+    "titleOrig": "امالي الطوسي",
+    "author": "محمد بن حسن شیخ طوسی ( شیخ الطائفه )",
+    "volumes": 1,
+    "chapters": 683,
+    "words": 209975,
+    "rank": 5
+  },
+  {
+    "slug": "aqaid-al-majlisi",
+    "collection": "ghaemiyeh",
+    "srcLang": "fa",
+    "langs": [
+      "fa"
+    ],
+    "titles": {
+      "en": "Aqaid al-Majlisi",
+      "fa": "اعتقادات علامه مجلسي ( رضوان الله عليه ) - مناهج الحق و النجاه"
+    },
+    "titleEn": "Aqaid al-Majlisi",
+    "titleOrig": "اعتقادات علامه مجلسي ( رضوان الله عليه ) - مناهج الحق و النجاه",
+    "author": "محمدباقر بن محمدتقی علامه مجلسی",
+    "volumes": 1,
+    "chapters": 61,
+    "words": 39473,
+    "rank": 5
+  },
+  {
+    "slug": "ayn-al-hayat",
+    "collection": "ghaemiyeh",
+    "srcLang": "fa",
+    "langs": [
+      "fa"
+    ],
+    "titles": {
+      "en": "Ayn al-Hayat",
+      "fa": "عين الحيات"
+    },
+    "titleEn": "Ayn al-Hayat",
+    "titleOrig": "عين الحيات",
+    "author": "محمدباقر بن محمدتقی علامه مجلسی",
+    "volumes": 1,
+    "chapters": 27,
+    "words": 293722,
+    "rank": 5
+  },
+  {
+    "slug": "bahar-al-anvar",
+    "collection": "ghaemiyeh",
+    "srcLang": "ar",
+    "langs": [
+      "ar"
+    ],
+    "titles": {
+      "en": "Bahar al-Anvar",
+      "ar": "بحار الأنوار الجامعة لدرر أخبار الأئمة الأطهار"
+    },
+    "titleEn": "Bahar al-Anvar",
+    "titleOrig": "بحار الأنوار الجامعة لدرر أخبار الأئمة الأطهار",
+    "author": "محمدباقر بن محمدتقی علامه مجلسی",
+    "volumes": 111,
+    "chapters": 0,
+    "words": 0,
+    "rank": 5
+  },
+  {
+    "slug": "haqq-al-yaqin",
+    "collection": "ghaemiyeh",
+    "srcLang": "fa",
+    "langs": [
+      "fa"
+    ],
+    "titles": {
+      "en": "Haqq al-Yaqin",
+      "fa": "حق الیقین"
+    },
+    "titleEn": "Haqq al-Yaqin",
+    "titleOrig": "حق الیقین",
+    "author": "محمدباقر بن محمدتقی علامه مجلسی",
+    "volumes": 1,
+    "chapters": 14,
+    "words": 315419,
+    "rank": 5
+  },
+  {
+    "slug": "hayat-al-qulub",
+    "collection": "ghaemiyeh",
+    "srcLang": "fa",
+    "langs": [
+      "fa"
+    ],
+    "titles": {
+      "en": "Hayat al-Qulub",
+      "fa": "حیوة القلوب (حیات القلوب) تاریخ پیامبران و بعضی از قصه های قرآن"
+    },
+    "titleEn": "Hayat al-Qulub",
+    "titleOrig": "حیوة القلوب (حیات القلوب) تاریخ پیامبران و بعضی از قصه های قرآن",
+    "author": "محمدباقر بن محمدتقی علامه مجلسی",
+    "volumes": 1,
+    "chapters": 224,
+    "words": 2096155,
+    "rank": 5
+  },
+  {
+    "slug": "hikmat-shahadat-sayyid-al-shuhada",
+    "collection": "ghaemiyeh",
+    "srcLang": "fa",
+    "langs": [
+      "fa"
+    ],
+    "titles": {
+      "en": "Hikmat Shahadat Sayyid al-Shuhada",
+      "fa": "حکمت شهادت سيد الشهداء علیه السلام"
+    },
+    "titleEn": "Hikmat Shahadat Sayyid al-Shuhada",
+    "titleOrig": "حکمت شهادت سيد الشهداء علیه السلام",
+    "author": "محمدباقر بن محمدتقی علامه مجلسی",
+    "volumes": 1,
+    "chapters": 24,
+    "words": 24172,
+    "rank": 5
+  },
+  {
+    "slug": "hilyat-al-muttaqin",
+    "collection": "ghaemiyeh",
+    "srcLang": "fa",
+    "langs": [
+      "fa"
+    ],
+    "titles": {
+      "en": "Hilyat al-Muttaqin",
+      "fa": "حليه المتقين"
+    },
+    "titleEn": "Hilyat al-Muttaqin",
+    "titleOrig": "حليه المتقين",
+    "author": "محمدباقر بن محمدتقی علامه مجلسی",
+    "volumes": 1,
+    "chapters": 219,
+    "words": 161171,
+    "rank": 5
+  },
+  {
+    "slug": "jalal-al-uyun-674",
+    "collection": "ghaemiyeh",
+    "srcLang": "fa",
+    "langs": [
+      "fa"
+    ],
+    "titles": {
+      "en": "Jalal al-Uyun",
+      "fa": "جلاء العیون"
+    },
+    "titleEn": "Jalal al-Uyun",
+    "titleOrig": "جلاء العیون",
+    "author": "محمدباقر بن محمدتقی علامه مجلسی",
+    "volumes": 1,
+    "chapters": 88,
+    "words": 351991,
+    "rank": 5
+  },
+  {
+    "slug": "jalal-al-uyun-18747",
+    "collection": "ghaemiyeh",
+    "srcLang": "fa",
+    "langs": [
+      "fa"
+    ],
+    "titles": {
+      "en": "Jalal al-Uyun (with Maqtal)",
+      "fa": "جلاء العیون تاریخ چهارده معصوم علیهم السلام و مقتل سيد الشهداء علیه السلام"
+    },
+    "titleEn": "Jalal al-Uyun (with Maqtal)",
+    "titleOrig": "جلاء العیون تاریخ چهارده معصوم علیهم السلام و مقتل سيد الشهداء علیه السلام",
+    "author": "محمدباقر بن محمدتقی علامه مجلسی",
+    "volumes": 1,
+    "chapters": 89,
+    "words": 207667,
+    "rank": 5
+  },
+  {
+    "slug": "jam-al-saadat",
+    "collection": "ghaemiyeh",
+    "srcLang": "ar",
+    "langs": [
+      "ar"
+    ],
+    "titles": {
+      "en": "Jam al-Saadat",
+      "ar": "جامع السعادات"
+    },
+    "titleEn": "Jam al-Saadat",
+    "titleOrig": "جامع السعادات",
+    "author": "ملا محمد مهدی نراقی",
+    "volumes": 3,
+    "chapters": 43,
+    "words": 270184,
+    "rank": 5
+  },
+  {
+    "slug": "kamal-al-din",
+    "collection": "ghaemiyeh",
+    "srcLang": "ar",
+    "langs": [
+      "ar"
+    ],
+    "titles": {
+      "en": "Kamal al-Din",
+      "ar": "كمال الدين و تمام النعمة"
+    },
+    "titleEn": "Kamal al-Din",
+    "titleOrig": "كمال الدين و تمام النعمة",
+    "author": "محمد بن علی بن بابویه شیخ صدوق",
+    "volumes": 2,
+    "chapters": 122,
+    "words": 189990,
+    "rank": 5
+  },
+  {
+    "slug": "kamil-al-ziyarat",
+    "collection": "ghaemiyeh",
+    "srcLang": "ar",
+    "langs": [
+      "ar"
+    ],
+    "titles": {
+      "en": "Kamil al-Ziyarat",
+      "ar": "کامل الزیارات"
+    },
+    "titleEn": "Kamil al-Ziyarat",
+    "titleOrig": "کامل الزیارات",
+    "author": "ابوالقاسم جعفربن محمد بن قولویه",
+    "volumes": 1,
+    "chapters": 128,
+    "words": 82371,
+    "rank": 5
+  },
+  {
+    "slug": "kashf-al-ghumma",
+    "collection": "ghaemiyeh",
+    "srcLang": "ar",
+    "langs": [
+      "ar"
+    ],
+    "titles": {
+      "en": "Kashf al-Ghumma",
+      "ar": "كشف الغمه في معرفه الائمه ( عليه السلام )"
+    },
+    "titleEn": "Kashf al-Ghumma",
+    "titleOrig": "كشف الغمه في معرفه الائمه ( عليه السلام )",
+    "author": "علی بن عیسی اربلی",
+    "volumes": 4,
+    "chapters": 117,
+    "words": 481554,
+    "rank": 5
+  },
+  {
+    "slug": "kashf-al-murad",
+    "collection": "ghaemiyeh",
+    "srcLang": "ar",
+    "langs": [
+      "ar"
+    ],
+    "titles": {
+      "en": "Kashf al-Murad",
+      "ar": "كشف المراد في شرح تجريد الاعتقاد"
+    },
+    "titleEn": "Kashf al-Murad",
+    "titleOrig": "كشف المراد في شرح تجريد الاعتقاد",
+    "author": "محمد بن محمد بن حسن خواجه نصیرالدین طوسی",
+    "volumes": 1,
+    "chapters": 61,
+    "words": 179425,
+    "rank": 5
+  },
+  {
+    "slug": "khatimat-al-mustadrik",
+    "collection": "ghaemiyeh",
+    "srcLang": "ar",
+    "langs": [
+      "ar"
+    ],
+    "titles": {
+      "en": "Khatimat al-Mustadrik",
+      "ar": "خاتمه مستدرك الوسائل"
+    },
+    "titleEn": "Khatimat al-Mustadrik",
+    "titleOrig": "خاتمه مستدرك الوسائل",
+    "author": "میرزا حسین محدث نوری",
+    "volumes": 9,
+    "chapters": 2505,
+    "words": 659912,
+    "rank": 5
+  },
+  {
+    "slug": "mafatih-al-jinan",
+    "collection": "ghaemiyeh",
+    "srcLang": "ar",
+    "langs": [
+      "ar"
+    ],
+    "titles": {
+      "en": "Mafatih al-Jinan",
+      "ar": "مفاتيح الجنان و تعليقات جديدة"
+    },
+    "titleEn": "Mafatih al-Jinan",
+    "titleOrig": "مفاتيح الجنان و تعليقات جديدة",
+    "author": "عباس قمی",
+    "volumes": 1,
+    "chapters": 57,
+    "words": 170303,
+    "rank": 5
+  },
+  {
+    "slug": "man-la-yahduruh-al-faqih",
+    "collection": "ghaemiyeh",
+    "srcLang": "ar",
+    "langs": [
+      "ar"
+    ],
+    "titles": {
+      "en": "Man La Yahduruh al-Faqih",
+      "ar": "من لا يحضره الفقيه"
+    },
+    "titleEn": "Man La Yahduruh al-Faqih",
+    "titleOrig": "من لا يحضره الفقيه",
+    "author": "محمد بن علی بن بابویه شیخ صدوق",
+    "volumes": 4,
+    "chapters": 719,
+    "words": 445839,
+    "rank": 5
+  },
+  {
+    "slug": "maqasid-ali",
+    "collection": "ghaemiyeh",
+    "srcLang": "fa",
+    "langs": [
+      "fa"
+    ],
+    "titles": {
+      "en": "Maqasid Ali",
+      "fa": "مقاصد علیه در بیان مراد چهار آیه از قرآن کریم"
+    },
+    "titleEn": "Maqasid Ali",
+    "titleOrig": "مقاصد علیه در بیان مراد چهار آیه از قرآن کریم",
+    "author": "عبدالحسین امینی ( علامه امینی )",
+    "volumes": 1,
+    "chapters": 168,
+    "words": 172982,
+    "rank": 5
+  },
+  {
+    "slug": "masar-al-shia",
+    "collection": "ghaemiyeh",
+    "srcLang": "ar",
+    "langs": [
+      "ar"
+    ],
+    "titles": {
+      "en": "Masar al-Shia",
+      "ar": "مسار الشیعة في مختصر تواریخ الشریعة"
+    },
+    "titleEn": "Masar al-Shia",
+    "titleOrig": "مسار الشیعة في مختصر تواریخ الشریعة",
+    "author": "محمد بن  محمد بن نعمان شیخ مفید",
+    "volumes": 1,
+    "chapters": 17,
+    "words": 6338,
+    "rank": 5
+  },
+  {
+    "slug": "mikyal-al-makarim",
+    "collection": "ghaemiyeh",
+    "srcLang": "ar",
+    "langs": [
+      "ar"
+    ],
+    "titles": {
+      "en": "Mikyal al-Makarim",
+      "ar": "مكيال المكارم في فوائد الدعاء للقائم ( عجل الله فرجه الشريف )"
+    },
+    "titleEn": "Mikyal al-Makarim",
+    "titleOrig": "مكيال المكارم في فوائد الدعاء للقائم ( عجل الله فرجه الشريف )",
+    "author": "محمد تقی موسوی اصفهانی (فقیه احمد آبادی)",
+    "volumes": 1,
+    "chapters": 32,
+    "words": 271701,
+    "rank": 5
+  },
+  {
+    "slug": "misbah-al-mutahajjad",
+    "collection": "ghaemiyeh",
+    "srcLang": "ar",
+    "langs": [
+      "ar"
+    ],
+    "titles": {
+      "en": "Misbah al-Mutahajjad",
+      "ar": "مصباح المتهجد"
+    },
+    "titleEn": "Misbah al-Mutahajjad",
+    "titleOrig": "مصباح المتهجد",
+    "author": "محمد بن حسن شیخ طوسی ( شیخ الطائفه )",
+    "volumes": 1,
+    "chapters": 29,
+    "words": 207857,
+    "rank": 5
+  },
+  {
+    "slug": "mishkat-al-anwar",
+    "collection": "ghaemiyeh",
+    "srcLang": "fa",
+    "langs": [
+      "fa"
+    ],
+    "titles": {
+      "en": "Mishkat al-Anwar",
+      "fa": "مشكاه الانوار مجلسي"
+    },
+    "titleEn": "Mishkat al-Anwar",
+    "titleOrig": "مشكاه الانوار مجلسي",
+    "author": "محمدباقر بن محمدتقی علامه مجلسی",
+    "volumes": 1,
+    "chapters": 22,
+    "words": 49201,
+    "rank": 5
+  },
+  {
+    "slug": "mustadrik-al-wasail",
+    "collection": "ghaemiyeh",
+    "srcLang": "ar",
+    "langs": [
+      "ar"
+    ],
+    "titles": {
+      "en": "Mustadrik al-Wasail",
+      "ar": "مستدرك الوسائل"
+    },
+    "titleEn": "Mustadrik al-Wasail",
+    "titleOrig": "مستدرك الوسائل",
+    "author": "میرزا حسین محدث نوری",
+    "volumes": 30,
+    "chapters": 0,
+    "words": 0,
+    "rank": 5
+  },
+  {
+    "slug": "shabhaye-pishavar",
+    "collection": "ghaemiyeh",
+    "srcLang": "fa",
+    "langs": [
+      "fa"
+    ],
+    "titles": {
+      "en": "Shabhaye Pishavar",
+      "fa": "شبهاي پيشاور"
+    },
+    "titleEn": "Shabhaye Pishavar",
+    "titleOrig": "شبهاي پيشاور",
+    "author": "سلطان الواعظین شیرازی",
+    "volumes": 3,
+    "chapters": 566,
+    "words": 371457,
+    "rank": 5
+  },
+  {
+    "slug": "sharh-khutbat-al-tawhid",
+    "collection": "ghaemiyeh",
+    "srcLang": "fa",
+    "langs": [
+      "fa"
+    ],
+    "titles": {
+      "en": "Sharh Khutbat al-Tawhid",
+      "fa": "شرح خطبه توحيديه"
+    },
+    "titleEn": "Sharh Khutbat al-Tawhid",
+    "titleOrig": "شرح خطبه توحيديه",
+    "author": "محمدباقربن محمدتقي مجلسي",
+    "volumes": 1,
+    "chapters": 46,
+    "words": 19034,
+    "rank": 5
+  },
+  {
+    "slug": "tafsir-ahl-al-bayt",
+    "collection": "ghaemiyeh",
+    "srcLang": "ar",
+    "langs": [
+      "ar"
+    ],
+    "titles": {
+      "en": "Tafsir Ahl al-Bayt",
+      "ar": "تفسير اهل البيت عليهم السلام"
+    },
+    "titleEn": "Tafsir Ahl al-Bayt",
+    "titleOrig": "تفسير اهل البيت عليهم السلام",
+    "author": "نجاح الطائی",
+    "volumes": 25,
+    "chapters": 536,
+    "words": 1685964,
+    "rank": 5
+  },
+  {
+    "slug": "tahdhib-al-ahkam",
+    "collection": "ghaemiyeh",
+    "srcLang": "ar",
+    "langs": [
+      "ar"
+    ],
+    "titles": {
+      "en": "Tahdhib al-Ahkam",
+      "ar": "تهذيب الاحكام"
+    },
+    "titleEn": "Tahdhib al-Ahkam",
+    "titleOrig": "تهذيب الاحكام",
+    "author": "محمد بن حسن شیخ طوسی ( شیخ الطائفه )",
+    "volumes": 10,
+    "chapters": 438,
+    "words": 1205300,
+    "rank": 5
+  },
+  {
+    "slug": "tawhid-mufazzal",
+    "collection": "ghaemiyeh",
+    "srcLang": "fa",
+    "langs": [
+      "fa"
+    ],
+    "titles": {
+      "en": "Tawhid Mufazzal",
+      "fa": "توحيد مفضل ، ترجمه علامه مجلسی"
+    },
+    "titleEn": "Tawhid Mufazzal",
+    "titleOrig": "توحيد مفضل ، ترجمه علامه مجلسی",
+    "author": "محمدباقر بن محمدتقی علامه مجلسی",
+    "volumes": 1,
+    "chapters": 155,
+    "words": 54198,
+    "rank": 5
+  },
+  {
+    "slug": "tazkirat-al-aaimma",
+    "collection": "ghaemiyeh",
+    "srcLang": "fa",
+    "langs": [
+      "fa"
+    ],
+    "titles": {
+      "en": "Tazkirat al-Aaimma",
+      "fa": "تذکرة الائمة معصومین علیهم السلام"
+    },
+    "titleEn": "Tazkirat al-Aaimma",
+    "titleOrig": "تذکرة الائمة معصومین علیهم السلام",
+    "author": "محمدباقر بن محمدتقی علامه مجلسی",
+    "volumes": 1,
+    "chapters": 23,
+    "words": 56130,
+    "rank": 5
+  },
+  {
+    "slug": "tohf-al-aqul",
+    "collection": "ghaemiyeh",
+    "srcLang": "ar",
+    "langs": [
+      "ar"
+    ],
+    "titles": {
+      "en": "Tohf al-Aqul",
+      "ar": "تحف العقول عن آل الرسول صلي الله عليه و آله"
+    },
+    "titleEn": "Tohf al-Aqul",
+    "titleOrig": "تحف العقول عن آل الرسول صلي الله عليه و آله",
+    "author": "الحسن بن علي ابن شعبة الحراني",
+    "volumes": 1,
+    "chapters": 27,
+    "words": 125527,
+    "rank": 5
+  },
+  {
+    "slug": "tohfat-al-zair",
+    "collection": "ghaemiyeh",
+    "srcLang": "fa",
+    "langs": [
+      "fa"
+    ],
+    "titles": {
+      "en": "Tohfat al-Zair",
+      "fa": "تحفه الزائر"
+    },
+    "titleEn": "Tohfat al-Zair",
+    "titleOrig": "تحفه الزائر",
+    "author": "محمدباقر بن محمدتقی علامه مجلسی",
+    "volumes": 1,
+    "chapters": 109,
+    "words": 207386,
+    "rank": 5
+  },
+  {
+    "slug": "wasail-al-shia",
+    "collection": "ghaemiyeh",
+    "srcLang": "ar",
+    "langs": [
+      "ar"
+    ],
+    "titles": {
+      "en": "Wasail al-Shia",
+      "ar": "وسائل الشيعه الي تحصيل مسائل الشريعه"
+    },
+    "titleEn": "Wasail al-Shia",
+    "titleOrig": "وسائل الشيعه الي تحصيل مسائل الشريعه",
+    "author": "محمد بن حسن حر عاملی",
+    "volumes": 31,
+    "chapters": 0,
+    "words": 0,
+    "rank": 5
+  }
+]

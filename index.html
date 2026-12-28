@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OpenShiaLib — Open-Access Multilingual Reference Library</title>
+  <meta name="description" content="Open-access multilingual Islamic reference archive: classical primary texts, studies, and introductory guides available online, as EPUB 3, and print PDF in up to 12 languages." />
+  <style>
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('./fonts/Vazirmatn.ttf') format('truetype');
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('./fonts/Vazirmatn-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'NotoNaskhArabic';
+      src: url('./fonts/NotoNaskhArabic.ttf') format('truetype');
+      font-weight: 400 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'NotoSerif';
+      src: url('./fonts/NotoSerif-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'NotoSerif';
+      src: url('./fonts/NotoSerif-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #faf8f4;
+      --bg-elev: #ffffff;
+      --bg-soft: #f2ede3;
+      --ink: #1a2126;
+      --ink-muted: #53606b;
+      --border: #e3dccf;
+      --accent: #0f5c4d;
+      --accent-hover: #0a4539;
+      --accent-soft: #e4f1ee;
+      --gold: #9a6e22;
+      --gold-soft: #f8efd9;
+      --purple: #5b3b8c;
+      --purple-soft: #f0eaf9;
+      --shadow: 0 8px 28px rgba(20, 28, 34, 0.06);
+      --radius: 16px;
+      --font-ltr: 'NotoSerif', Georgia, 'Times New Roman', serif;
+      --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --font-fa: 'Vazirmatn', Tahoma, sans-serif;
+      --font-ar: 'NotoNaskhArabic', 'Vazirmatn', serif;
+    }
+    [data-theme="dark"] {
+      --bg: #0f1419;
+      --bg-elev: #161d24;
+      --bg-soft: #1d2630;
+      --ink: #ecf0f3;
+      --ink-muted: #9aa7b4;
+      --border: #26313d;
+      --accent: #4ec4a9;
+      --accent-hover: #6ad4bc;
+      --accent-soft: rgba(78, 196, 169, 0.14);
+      --gold: #e0b45c;
+      --gold-soft: rgba(224, 180, 92, 0.15);
+      --purple: #b794f4;
+      --purple-soft: rgba(183, 148, 244, 0.15);
+      --shadow: 0 10px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    html[lang="fa"] body, html[lang="fa"] button, html[lang="fa"] input, html[lang="fa"] select {
+      font-family: var(--font-fa);
+    }
+    html[lang="ar"] body, html[lang="ur"] body,
+    html[lang="ar"] button, html[lang="ur"] button,
+    html[lang="ar"] input, html[lang="ur"] input,
+    html[lang="ar"] select, html[lang="ur"] select {
+      font-family: var(--font-ar);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Bar */
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 66px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--accent), #1b7e6b);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-family: var(--font-ltr);
+      font-size: 18px;
+      box-shadow: 0 4px 14px rgba(15, 92, 77, 0.25);
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-weight: 700;
+      font-size: 1.08rem;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lang-select, .theme-btn {
+      background: var(--bg-elev);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .lang-select:hover, .theme-btn:hover {
+      border-color: var(--accent);
+    }
+
+    /* Hero + Featured Gateway */
+    .hero {
+      padding: 44px 0 28px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding: 28px 0 20px; }
+    }
+    .hero-main {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+    .hero-main h1 {
+      margin: 0;
+      font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+      line-height: 1.25;
+      font-family: var(--font-ltr);
+      letter-spacing: -0.02em;
+    }
+    html[lang="fa"] .hero-main h1 { font-family: var(--font-fa); line-height: 1.45; }
+    html[lang="ar"] .hero-main h1, html[lang="ur"] .hero-main h1 { font-family: var(--font-ar); line-height: 1.5; }
+    .hero-main p {
+      margin: 0;
+      font-size: 1.02rem;
+      color: var(--ink-muted);
+      max-width: 58ch;
+    }
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 6px;
+    }
+    .stat-pill {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      display: flex;
+      flex-direction: column;
+      min-width: 118px;
+    }
+    .stat-num {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.15;
+    }
+    .stat-lbl {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    /* Spotlight Card (The Seeker's Compass) */
+    .spotlight {
+      background: linear-gradient(145deg, var(--bg-elev) 0%, var(--bg-soft) 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .spotlight::before {
+      content: '';
+      position: absolute;
+      inset-inline-end: -40px;
+      top: -40px;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%);
+      pointer-events: none;
+    }
+    .spot-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .spot-title {
+      margin: 0;
+      font-size: 1.38rem;
+      line-height: 1.38;
+      font-family: var(--font-ltr);
+    }
+    html[lang="fa"] .spot-title { font-family: var(--font-fa); }
+    html[lang="ar"] .spot-title, html[lang="ur"] .spot-title { font-family: var(--font-ar); }
+    .spot-orig {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      font-family: var(--font-fa);
+    }
+    .spot-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      transition: background 0.15s, transform 0.1s;
+    }
+    [data-theme="dark"] .btn-primary { color: #0a1412; }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-ghost {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-weight: 500;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      transition: border-color 0.15s;
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Toolbar: Search + Filters */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 0 22px;
+      border-top: 1px solid var(--border);
+      margin-top: 12px;
+    }
+    .search-box {
+      flex: 1 1 280px;
+      max-width: 440px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--ink);
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .search-box input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--ink); }
+    .chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    [data-theme="dark"] .chip.active { color: #0a1412; }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+      padding-bottom: 42px;
+    }
+    .card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.01em;
+    }
+    .badge-independent { background: var(--accent-soft); color: var(--accent); }
+    .badge-tarid { background: var(--purple-soft); color: var(--purple); }
+    .badge-ghaemiyeh { background: var(--gold-soft); color: var(--gold); }
+    .meta-mini {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 1.08rem;
+      line-height: 1.42;
+      font-weight: 700;
+    }
+    .card-sub {
+      margin: 4px 0 0;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      font-family: var(--font-fa);
+    }
+    .lang-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .lpill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--bg-soft);
+      color: var(--ink-muted);
+      border: 1px solid transparent;
+      font-family: var(--font-ui);
+      transition: all 0.12s;
+    }
+    .lpill:hover, .lpill.cur {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .act {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: var(--bg-soft);
+      color: var(--ink);
+      transition: all 0.14s;
+    }
+    .act:hover { background: var(--accent-soft); color: var(--accent); }
+    .act-read {
+      background: var(--accent);
+      color: #fff;
+    }
+    [data-theme="dark"] .act-read { color: #0a1412; }
+    .act-read:hover { background: var(--accent-hover); color: #fff; }
+    [data-theme="dark"] .act-read:hover { color: #0a1412; }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--ink-muted);
+      font-size: 1rem;
+    }
+
+    /* Footer / Charter */
+    footer.charter {
+      border-top: 1px solid var(--border);
+      background: var(--bg-soft);
+      padding: 28px 0 36px;
+      margin-top: 12px;
+    }
+    .charter-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .charter-text { max-width: 72ch; }
+    .charter-text strong { display: block; font-size: 0.94rem; margin-bottom: 4px; }
+    .charter-text p { margin: 0; font-size: 0.84rem; color: var(--ink-muted); }
+    .charter-links {
+      display: flex;
+      gap: 14px;
+      font-size: 0.84rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .charter-links a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./">
+        <div class="brand-mark">O</div>
+        <div>
+          <div class="brand-name" id="ui-site-title">OpenShiaLib</div>
+          <div class="brand-sub" id="ui-site-sub">Open-Access Multilingual Islamic Reference Library</div>
+        </div>
+      </a>
+      <div class="topbar-controls">
+        <select class="lang-select" id="lang-select" aria-label="Language"></select>
+        <button class="theme-btn" id="theme-btn" type="button" aria-label="Toggle theme">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-main">
+        <h1 id="ui-hero-title"></h1>
+        <p id="ui-hero-desc"></p>
+        <div class="stats-row" id="stats-row"></div>
+      </div>
+      <div class="spotlight" id="spotlight"></div>
+    </section>
+
+    <section class="toolbar">
+      <div class="search-box">
+        <input type="search" id="search-input" autocomplete="off" />
+      </div>
+      <div class="filter-chips" id="filter-chips"></div>
+    </section>
+
+    <section class="grid" id="book-grid"></section>
+  </main>
+
+  <footer class="charter">
+    <div class="wrap charter-inner">
+      <div class="charter-text">
+        <strong id="ui-charter-title"></strong>
+        <p id="ui-charter-body"></p>
+      </div>
+      <div class="charter-links">
+        <a href="https://github.com/OpenShiaLib" target="_blank" rel="noopener">GitHub Organization</a>
+        <a href="https://github.com/OpenShiaLib/eshia-tools" target="_blank" rel="noopener" id="ui-footer-tools">eshia-tools</a>
+        <a href="./catalog.json">catalog.json</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const BOOKS = [{"slug": "seekers-compass", "collection": "independent", "srcLang": "fa", "langs": ["en", "fa", "ar", "ur", "fr", "es", "pt", "ru", "zh", "hi", "ja", "id"], "titles": {"en": "The Seeker's Compass: A Journey from the City of Abundance to Meaning", "fa": "قطب‌نمای پرسشگر: سفری از شهرِ بی‌نیاز تا سرچشمهٔ معنا", "ar": "بوصلة السائل: رحلة من مدينة الاكتفاء إلى ينبوع المعنى", "ur": "متلاشی کا قطب نما: بے نیاز شہر سے سرچشمۂ معنی تک کا سفر", "fr": "La Boussole du chercheur : Un voyage de la Cité de l'Abondance vers le sens", "es": "La Brújula del Buscador: Un viaje desde la Ciudad de la Abundancia hacia el sentido", "pt": "A Bússola do Buscador: Uma jornada da Cidade da Abundância ao sentido", "ru": "Компас ищущего: Путешествие из Города Изобилия к истоку смысла", "zh": "寻道者的罗盘：从丰足之城走向意义之源的旅程", "hi": "जिज्ञासु का दिशानिर्देशक: परिपूर्ण नगर से अर्थ के स्रोत तक की यात्रा", "ja": "探求者の羅針盤：満たされた都から意味の源泉への旅", "id": "Kompas Sang Pencari: Perjalanan dari Kota Kelimpahan menuju Sumber Makna"}, "titleEn": "The Seeker's Compass: A Journey from the City of Abundance to Meaning", "titleOrig": "قطب‌نمای پرسشگر: سفری از شهرِ بی‌نیاز تا سرچشمهٔ معنا", "author": "", "volumes": 1, "chapters": 15, "words": 14942, "rank": 0}, {"slug": "quran-karim", "collection": "ghaemiyeh", "srcLang": "ar", "langs": ["en", "fa", "ar", "ur", "fr", "es", "pt", "ru", "zh", "hi", "ja", "id"], "titles": {"en": "Al-Quran al-Karim", "ar": "قرآن كريم"}, "titleEn": "Al-Quran al-Karim", "titleOrig": "قرآن كريم", "author": "جمعی از نویسندگان", "volumes": 1, "chapters": 116, "words": 95105, "rank": 1}, {"slug": "nahj-al-balagha", "collection": "ghaemiyeh", "srcLang": "ar", "langs": ["en", "fa", "ar", "ur", "fr", "es", "pt", "ru", "zh", "hi", "ja", "id"], "titles": {"en": "Nahj al-Balagha", "ar": "نهج البلاغه"}, "titleEn": "Nahj al-Balagha", "titleOrig": "نهج البلاغه", "author": "جمعی از راویان", "volumes": 1, "chapters": 1058, "words": 87433, "rank": 2}, {"slug": "naghd-velayat-faghih", "collection": "independent", "srcLang": "fa", "langs": ["en", "fa", "ar", "ur", "fr", "es", "pt", "ru", "zh", "hi", "ja", "id"], "titles": {"en": "A Critique of Wilayat al-Faqih", "fa": "نقد ولایت فقیه", "ar": "نقد ولاية الفقيه", "ur": "ولایتِ فقیہ پر نقد", "fr": "Critique de la wilâyat al-faqîh", "es": "Crítica de la Wilayat al-Faqih", "pt": "Crítica à Wilayat al-Faqih", "ru": "Критика Вилайат-е Факих", "zh": "法基赫监护批判", "hi": "विलायत-ए-फ़क़ीह की आलोचना", "ja": "ヴェラーヤテ・ファギーフ批判", "id": "Kritik terhadap Wilayah Faqih"}, "titleEn": "Critique of Wilayat al-Faqih", "titleOrig": "نقد ولایت فقیه", "author": "", "volumes": 1, "chapters": 28, "words": 44361, "rank": 3}, {"slug": "ruzshomar-fatimiyya", "collection": "tarid", "srcLang": "fa", "langs": ["en", "fa", "ar", "ur", "fr", "es", "pt", "ru", "zh", "hi", "ja", "id"], "titles": {"en": "The Fatimiyya Day-by-Day Chronicle", "fa": "روزشمار فاطمیه", "ar": "روزنامة فاطمية", "ur": "روز شمار فاطمیہ", "fr": "Chronologie de la Fatimiyya", "es": "Cronología de Fátima", "pt": "Cronologia da Fāṭimiyya", "ru": "Хронология Фатимии", "zh": "法蒂玛纪念日日程", "hi": "फ़ातिमिय्या का दिन-शुमार", "ja": "ファーティミーヤの日めくり", "id": "Kronologi Fathimiyah"}, "titleEn": "Chronicle of Fatimiyya", "titleOrig": "روزشمار فاطمیه", "author": "", "volumes": 1, "chapters": 22, "words": 11080, "rank": 4}, {"slug": "ruzshomar-ghadir", "collection": "tarid", "srcLang": "fa", "langs": ["en", "fa", "ar", "ur", "fr", "es", "pt", "ru", "zh", "hi", "ja", "id"], "titles": {"en": "The Day-by-Day Chronicle of Ghadir", "fa": "روزشمار غدیر", "ar": "يوميّات الغدير", "ur": "روز شمارِ غدیر", "fr": "Chronologie de Ghadir", "es": "Cronología de Gadir", "pt": "Cronologia de Ghadir", "ru": "Хронология Гадира", "zh": "盖迪尔日历", "hi": "ग़दीर की दिन-शुमार", "ja": "ガディールの日めくり", "id": "Hitung Mundur Ghadir"}, "titleEn": "Chronicle of Ghadir", "titleOrig": "روزشمار غدیر", "author": "", "volumes": 1, "chapters": 32, "words": 13485, "rank": 4}, {"slug": "takalif-al-anam", "collection": "tarid", "srcLang": "fa", "langs": ["en", "fa", "ar", "ur", "fr", "es", "pt", "ru", "zh", "hi", "ja", "id"], "titles": {"en": "The Duties of Mankind in the Occultation of the Imam (may peace and blessings be upon him)", "fa": "تکالیف الأنام فی غیبة الإمام (عليه الصلاة والسلام)", "ar": "تکالیف الأنام فی غیبة الإمام (عليه الصلاة والسلام)", "ur": "تکالیف الانام فی غیبۃ الامام (علیہ الصلاۃ والسلام)", "fr": "Les devoirs des créatures durant l’occultation de l’Imam (que la prière et la paix soient sur lui)", "es": "Los deberes de la gente en la Ocultación del Imam (paz sea sobre él)", "pt": "Os Deveres das Pessoas durante a Ocultação do Imã (que as orações e a paz estejam sobre ele)", "ru": "Обязанности людей в эпоху сокрытия Имама (мир ему и благословение)", "zh": "众人在伊玛目(愿主赐他吉庆与平安)隐遁期间的义务", "hi": "ग़ैबत-ए-इमाम (उन पर दुरूद और शांति हो) में लोगों के कर्तव्य", "ja": "イマーム(祈りと平安あれ)の隠れにおける人々の義務", "id": "Kewajiban-Kewajiban Manusia pada Masa Kegaiban Imam (semoga salawat dan salam atasnya)"}, "titleEn": "Duties of Humankind During the Occultation of the Imam", "titleOrig": "تکالیف الأنام فی غیبة الإمام (عليه الصلاة والسلام)", "author": "", "volumes": 1, "chapters": 14, "words": 4258, "rank": 4}, {"slug": "ghesse-shab", "collection": "tarid", "srcLang": "fa", "langs": ["en", "fa", "ar", "ur", "fr", "es", "pt", "ru", "zh", "hi", "ja", "id"], "titles": {"en": "The Night's Tale: The Account of the Usurpation of Wilayah at Saqifah", "fa": "قصهٔ شب: ماجرای غصب ولایت در سقیفه", "ar": "قصّة الليل: واقعة غصب الولاية في السقيفة", "ur": "شب کی داستان: سقیفہ میں ولایت کے غصب کا ماجرا", "fr": "Le récit de la nuit : l'histoire de l'usurpation de la wilaya à Saqifa", "es": "Relato de la noche: el episodio de la usurpación de la wilāya en Saqīfa", "pt": "História da Noite: O Episódio da Usurpação do Wilayat em Saqifa", "ru": "Рассказ ночи: история узурпации вилайата в Сакифе", "zh": "夜话：萨基法篡夺监护权之始末", "hi": "रात की कथा: सक़ीफ़ा में विलायत के ग़सब का वृत्तांत", "ja": "夜の物語：サキーファにおけるヴィラーヤト簒奪の出来事", "id": "Kisah Malam: Peristiwa Perampasan Wilayah di Saqifah"}, "titleEn": "Ghesse-ye Shab (Night's Tale: Events of Saqifah)", "titleOrig": "قصهٔ شب: ماجرای غصب ولایت در سقیفه", "author": "", "volumes": 1, "chapters": 44, "words": 27089, "rank": 4}, {"slug": "imam-zaman-va-shaykh-mufid", "collection": "tarid", "srcLang": "fa", "langs": ["en", "fa", "ar", "ur", "fr", "es", "pt", "ru", "zh", "hi", "ja", "id"], "titles": {"en": "Imam al-Zaman (peace be upon him) and Shaykh al-Mufid (may God be pleased with him)", "fa": "امام زمان (علیه السلام) و شیخ مفید (رضوان الله علیه)", "ar": "الإمام الزمان (عليه السلام) والشيخ المفيد (رضوان الله عليه)", "ur": "امام زمان (علیہ السلام) اور شیخ مفید (رضوان الله علیہ)", "fr": "L’Imam du Temps (paix sur lui) et le Cheikh al-Mufîd (que Dieu l’agrée)", "es": "El Imam de la Era (paz sea sobre él) y el Sheij Mufid (que Dios esté complacido con él)", "pt": "O Imam do Tempo (que a paz esteja sobre ele) e o Sheikh Mufid (que Deus esteja satisfeito com ele)", "ru": "Имам времени (мир ему) и шейх Муфид (да будет доволен им Бог)", "zh": "时代的伊玛目(愿主赐他平安)与谢赫穆菲德(愿主喜悦他)", "hi": "इमाम ज़मान (उन पर शांति हो) और शैख़ मुफीद (रज़वानुल्लाह अलैह)", "ja": "イマーム・ザマーン(平安あれ)とシャイフ・ムフィード(神よ彼に御満悦あれ)", "id": "Imam Zaman (semoga damai atasnya) dan Syekh Mufid (semoga Allah meridainya)"}, "titleEn": "Imam al-Mahdi and Shaykh al-Mufid", "titleOrig": "امام زمان (علیه السلام) و شیخ مفید (رضوان الله علیه)", "author": "", "volumes": 1, "chapters": 19, "words": 21866, "rank": 4}, {"slug": "mahdi-az-didgah-masumin", "collection": "tarid", "srcLang": "fa", "langs": ["en", "fa", "ar", "ur", "fr", "es", "pt", "ru", "zh", "hi", "ja", "id"], "titles": {"en": "The Promised Mahdi (may God hasten his relief) from the Perspective of the Infallibles (peace be upon them)", "fa": "مهدی موعود (عجل الله فرجه) از دیدگاه معصومین (علیهم السلام)", "ar": "المهدي الموعود (عجل الله فرجه) من منظور المعصومين (عليهم السلام)", "ur": "مہدیِ موعود (عجل اللہ فرجہ) معصومین (علیہم السلام) کی نظر میں", "fr": "Le Mahdi promis (que Dieu hâte son avènement) du point de vue des Infaillibles (paix sur eux)", "es": "El Mahdi prometido (que Dios apresure su aparición) desde la perspectiva de los Infalibles (paz sea sobre ellos)", "pt": "O Mahdi prometido (que Deus apresse o seu alívio) sob a ótica dos Infallíveis (que a paz esteja sobre eles)", "ru": "Обетованный Махди (да ускорит Бог его явление) с точки зрения Непорочных (мир им)", "zh": "被应许的马赫迪(愿主加速其显现)在无谬者(愿主赐他们平安)视角下", "hi": "महदी मौऊद (अल्लाह उनके प्रकटीकरण को शीघ्र करे) मासूमीन (उन पर शांति हो) की दृष्टि से", "ja": "無謬なる方々(彼らに平安あれ)の視点から見た約束されたマフディー(神よ、その顕現を早めたまえ)", "id": "Mahdi yang Dijanjikan (semoga Allah mempercepat kemunculannya) dari Sudut Pandang Para Ma'shum (semoga damai atas mereka)"}, "titleEn": "Imam al-Mahdi from the Perspective of the Infallibles", "titleOrig": "مهدی موعود (عجل الله فرجه) از دیدگاه معصومین (علیهم السلام)", "author": "", "volumes": 1, "chapters": 15, "words": 39876, "rank": 4}, {"slug": "marifat-imam-ziyarat-al-yasin", "collection": "tarid", "srcLang": "fa", "langs": ["en", "fa", "ar", "ur", "fr", "es", "pt", "ru", "zh", "hi", "ja", "id"], "titles": {"en": "Knowledge of the Imam of the Time (peace be upon him) in Ziyarat Al Yasin", "fa": "معرفت امام زمان (علیه السلام) در زیارت آل یاسین", "ar": "معرفة الإمام الزمان (عليه السلام) في زيارة آل ياسين", "ur": "معرفتِ امامِ زمان (علیہ السلام) در زیارتِ آلِ یاسین", "fr": "La connaissance de l'Imam du Temps (paix sur lui) dans la Ziyarat Al Yasin", "es": "El conocimiento del Imam del Tiempo (paz sea sobre él) en la Ziyarat Al Yasin", "pt": "O conhecimento do Imam do Tempo (que a paz esteja sobre ele) na Ziyarat Al Yasin", "ru": "Познание Имама эпохи (мир ему) в Зиярат Аль Ясин", "zh": "在亚辛家族朝圣辞中认识时代伊玛目(愿主赐他平安)", "hi": "इमाम ज़मान (उन पर शांति हो) की मारिफ़त ज़ियारत आले यासीन में", "ja": "ズィヤーラト・アール・ヤーシーンにおける時代のイマーム(平安あれ)の識知", "id": "Pengenalan Imam Zaman (semoga damai atasnya) dalam Ziarah Al Yasin"}, "titleEn": "Knowledge of Imam al-Mahdi in Ziyarat Al-Yasin", "titleOrig": "معرفت امام زمان (علیه السلام) در زیارت آل یاسین", "author": "", "volumes": 1, "chapters": 135, "words": 40165, "rank": 4}, {"slug": "asami-va-alqab-imam-asr", "collection": "tarid", "srcLang": "fa", "langs": ["en", "fa", "ar", "ur", "fr", "es", "pt", "ru", "zh", "hi", "ja", "id"], "titles": {"en": "The Names and Titles of His Holiness the Wali al-Amr, the Imam of the Age (may God hasten his relief)", "fa": "اسامی و القاب حضرت ولیّ امر، امام عصر (عجل الله فرجه)", "ar": "أسماء وألقاب حضرة وليّ الأمر، إمام العصر (عجل الله فرجه)", "ur": "حضرت ولیِ امر، امامِ عصر (عجل اللہ فرجہ) کے اسماء و القاب", "fr": "Noms et titres de Son Éminence le Wali al-Amr, l'Imam de l'Époque (que Dieu hâte sa délivrance)", "es": "Nombres y títulos de Su Santidad el Walī al-Amr, el Imām de la Era (que Dios apresure su reaparición)", "pt": "Nomes e títulos de Sua Santidade o Wali al-Amr, o Imam da Era (que Deus apresse o seu alívio)", "ru": "Имена и титулы Его Светлости Вали-е Амра, Имама эпохи (да ускорит Аллах его явление)", "zh": "尊贵的监护者、时代伊玛目(愿主速显其拯救)的尊名与尊号", "hi": "हज़रत वली-ए-अम्र, इमाम-ए-ज़मान (अल्लाह उनके प्रादुर्भाव को शीघ्र करे) के नाम और उपाधियाँ", "ja": "ご命令の守護者、時代のイマーム(神よ、その出現を早め給え)の御名と尊称", "id": "Nama-nama dan gelar-gelar Hadhrat Wali al-Amr, Imam Zaman (semoga Allah menyegerakan kemunculannya)"}, "titleEn": "Names and Titles of Imam al-Asr", "titleOrig": "اسامی و القاب حضرت ولیّ امر، امام عصر (عجل الله فرجه)", "author": "", "volumes": 1, "chapters": 64, "words": 7107, "rank": 4}, {"slug": "zarurat-marifat-imam", "collection": "tarid", "srcLang": "fa", "langs": ["en", "fa", "ar", "ur", "fr", "es", "pt", "ru", "zh", "hi", "ja", "id"], "titles": {"en": "The Necessity of Knowing the Imam (Imamology)", "fa": "ضرورت معرفت امام (امام‌شناسی)", "ar": "ضرورة معرفة الإمام (علم الإمام)", "ur": "معرفتِ امام کی ضرورت (امام شناسی)", "fr": "Nécessité de la connaissance de l'Imam (Imamologie)", "es": "La necesidad del conocimiento del Imam (Imamología)", "pt": "A Necessidade do Conhecimento do Imam (Imamologia)", "ru": "Необходимость познания имама (имамоведение)", "zh": "认识伊玛目的必要性(伊玛目学)", "hi": "इमाम की पहचान की आवश्यकता (इमाम-शिनासी)", "ja": "イマームの認識の必要性(イマーム学)", "id": "Keharusan makrifat Imam (Pengenalan Imam)"}, "titleEn": "Necessity of Knowing the Imam (Imamology)", "titleOrig": "ضرورت معرفت امام (امام‌شناسی)", "author": "", "volumes": 1, "chapters": 126, "words": 77478, "rank": 4}, {"slug": "simaye-mahdi-dar-quran", "collection": "tarid", "srcLang": "fa", "langs": ["en", "fa", "ar", "ur", "fr", "es", "pt", "ru", "zh", "hi", "ja", "id"], "titles": {"en": "The Countenance of the Promised Mahdi (peace be upon him) in the Holy Qur'an", "fa": "سیمای مهدی موعود (علیه السلام) در قرآن", "ar": "سیماء مهدی الموعود (علیه السلام) في القرآن", "ur": "سیمائے مہدی موعود (علیہ السلام) در قرآن کریم", "fr": "La figure du Mahdi Promis (paix sur lui) dans le Saint Coran", "es": "La imagen del Mahdi Prometido (paz sea sobre él) en el Sagrado Corán", "pt": "A Fisionomia do Mahdi Prometido (que a paz esteja sobre ele) no Sagrado Alcorão", "ru": "Облик Махди Обетованного (мир ему) в Священном Коране", "zh": "古兰经中被应许的马赫迪(愿主赐他平安)的面貌", "hi": "पवित्र क़ुरान में मओऊद महदी (उन पर शांति हो) की रूपरेखा", "ja": "約束されたマフディー(平安あれ)の聖クルアーンにおける相貌", "id": "Rupa Mahdi yang Dijanjikan (semoga damai atasnya) dalam Al-Qur'an"}, "titleEn": "Portrait of the Promised Mahdi in the Qur'an", "titleOrig": "سیمای مهدی موعود (علیه السلام) در قرآن", "author": "", "volumes": 1, "chapters": 72, "words": 18187, "rank": 4}, {"slug": "sharh-ziyarat-ashura", "collection": "tarid", "srcLang": "fa", "langs": ["en", "fa", "ar", "ur", "fr", "es", "pt", "ru", "zh", "hi", "ja", "id"], "titles": {"en": "An Exposition and Examination of Ziyarat 'Ashura'", "fa": "شرح و بررسی زیارت عاشورا", "ar": "شرحٌ وبحثٌ في زيارة عاشوراء", "ur": "زیارتِ عاشورا کی شرح و تحقیق", "fr": "Commentaire et examen de la Ziyârat 'Âshûrâ'", "es": "Explicación y análisis de la Ziyarat 'Ashura", "pt": "Comentário e Exame da Ziarat Ashura", "ru": "Толкование и исследование зиярата Ашура", "zh": "《阿舒拉谒词》解说与研析", "hi": "ज़ियारत-ए-आशूरा की व्याख्या और समीक्षा", "ja": "ズィヤーラ・アーシューラーの解説と考察", "id": "Syarah dan Telaah atas Ziarah Asyura"}, "titleEn": "Sharh va Barresi-ye Ziyarat Ashura (Commentary on Ziyarat Ashura)", "titleOrig": "شرح و بررسی زیارت عاشورا", "author": "", "volumes": 1, "chapters": 36, "words": 65615, "rank": 4}, {"slug": "faryad-dadkhahi-khutba-fadak", "collection": "tarid", "srcLang": "fa", "langs": ["en", "fa", "ar", "ur", "fr", "es", "pt", "ru", "zh", "hi", "ja", "id"], "titles": {"en": "The Cry for Redress of the Lady of Paradise in the Sermon of Fadak (Together with the Text and Translation of the Sermon of Fadak)", "fa": "فریاد دادخواهی بانوی بهشت در خطبه فدکیّه (به همراه متن و ترجمهٔ خطبهٔ فدک)", "ar": "صرخة استغاثة سيدة الجنة في الخطبة الفدكية (مع نص الخطبة الفدكية وترجمتها)", "ur": "بانویِ بہشت کی خطبۂ فدکیہ میں فریادِ دادخواہی (خطبۂ فدک کے متن و ترجمہ کے ساتھ)", "fr": "Le cri de revendication de la Dame du Paradis dans le sermon de Fadak (avec le texte et la traduction du sermon de Fadak)", "es": "El clamor de reivindicación de la Dama del Paraíso en el Sermón de Fadak (junto con el texto y la traducción del Sermón de Fadak)", "pt": "O Clamor por Justiça da Senhora do Paraíso no Sermão de Fadak (acompanhado do texto e da tradução do Sermão de Fadak)", "ru": "Вопль правдоискательства Госпожи Рая в Фадакийской проповеди (вместе с текстом и переводом проповеди Фадак)", "zh": "天园贵妇在法达克演讲中的伸冤呐喊(附法达克演讲原文与译文)", "hi": "जन्नत की महिला का ख़ुत्बा-ए-फ़दकिया में न्याय की पुकार (ख़ुत्बा-ए-फ़दक के मूलपाठ और अनुवाद सहित)", "ja": "楽園の貴婦人のファダク説教における正義の叫び(ファダク説教の本文と訳を付す)", "id": "Seruan Tuntutan Keadilan Nyonya Surga dalam Khutbah Fadakiyyah (Beserta Teks dan Terjemahan Khutbah Fadak)"}, "titleEn": "The Cry for Justice in the Sermon of Fadak", "titleOrig": "فریاد دادخواهی بانوی بهشت در خطبه فدکیّه (به همراه متن و ترجمهٔ خطبهٔ فدک)", "author": "", "volumes": 1, "chapters": 47, "words": 18475, "rank": 4}, {"slug": "tarikh-pormajaraye-hadith", "collection": "tarid", "srcLang": "fa", "langs": ["en", "fa", "ar", "ur", "fr", "es", "pt", "ru", "zh", "hi", "ja", "id"], "titles": {"en": "The Eventful History of the Hadith through the Passage of Time", "fa": "تاریخ پرماجرای حدیث در گذر زمان", "ar": "تاريخ حدیث الحافل بالأحداث عبر الزمان", "ur": "زمان کے گذر میں حدیث کی پُرماجرا تاریخ", "fr": "L’histoire mouvementée du hadith au fil du temps", "es": "La accidentada historia del hadiz a través del tiempo", "pt": "A história acidentada do hadith ao longo do tempo", "ru": "Событийная история хадиса в ходе времени", "zh": "圣训在岁月流转中的多舛历程", "hi": "समय के प्रवाह में हदीस का घटनापूर्ण इतिहास", "ja": "時の経過におけるハディースの波乱に満ちた歴史", "id": "Sejarah hadis yang sarat peristiwa dalam lintasan zaman"}, "titleEn": "The Eventful History of Hadith Through Time", "titleOrig": "تاریخ پرماجرای حدیث در گذر زمان", "author": "", "volumes": 1, "chapters": 16, "words": 4107, "rank": 4}, {"slug": "hadaf-sayyid-al-shuhada", "collection": "tarid", "srcLang": "fa", "langs": ["en", "fa", "ar", "ur", "fr", "es", "pt", "ru", "zh", "hi", "ja", "id"], "titles": {"en": "The Objective of His Holiness Sayyid al-Shuhada (peace be upon him) in Departing from Mecca and Proceeding toward Kufa", "fa": "هدف حضرت سیدالشهداء (علیه السلام) از خروج از مکه و حرکت به سوی کوفه", "ar": "هدف سيّد الشهداء (عليه السلام) من الخروج من مكة والتحرّك نحو الكوفة", "ur": "حضرت سید الشہداء (علیہ السلام) کا مکہ سے خروج اور کوفہ کی طرف حرکت کا مقصد", "fr": "L’objectif de Sayyid al-Shuhada (paix sur lui) dans son départ de La Mecque et sa marche vers Koufa", "es": "El objetivo del Señor de los Mártires (paz sea sobre él) al salir de La Meca y dirigirse hacia Kufa", "pt": "O objetivo de Sua Senhoria, o Senhor dos Mártires (que a paz esteja sobre ele), ao sair de Meca e dirigir-se para Kufa", "ru": "Цель Его Светлости Господина мучеников (мир ему) в выходе из Мекки и движении в сторону Куфы", "zh": "殉道者之主(愿主赐他平安)离开麦加并前往库法的目的", "hi": "हज़रत सय्यदुश-शुहदा (उन पर शांति हो) का मक्का से प्रस्थान और कूफ़ा की ओर बढ़ने का उद्देश्य", "ja": "殉教者の主(平安あれ)がマッカを出立しクーファへ向かわれた目的", "id": "Tujuan Sayyidusy Syuhada (semoga damai atasnya) keluar dari Makkah dan bergerak menuju Kufah"}, "titleEn": "The Objective of Imam al-Husayn's Departure from Mecca toward Kufa", "titleOrig": "هدف حضرت سیدالشهداء (علیه السلام) از خروج از مکه و حرکت به سوی کوفه", "author": "", "volumes": 1, "chapters": 50, "words": 30709, "rank": 4}, {"slug": "shia-dar-doran-ghaybat", "collection": "tarid", "srcLang": "fa", "langs": ["en", "fa", "ar", "ur", "fr", "es", "pt", "ru", "zh", "hi", "ja", "id"], "titles": {"en": "Shi'ism in the Era of Occultation: The Shi'a, Incompatible with Governments", "fa": "شیعه در دوران غیبت: شیعیان، ناسازگار با حکومت‌ها", "ar": "الشيعة في عصر الغيبة: الشيعة، غير المتوافقة مع الحكومات", "ur": "شیعہ در دورانِ غیبت: شیعیان، حکومتوں سے ناسازگار", "fr": "La chi'a à l'époque de l'Occultation : les chiites, en dissidence avec les gouvernements", "es": "La Shía en la era de la ocultación: los shiíes, incompatibles con los gobiernos", "pt": "Os Xiitas na Era da Ocultação: Xiitas, em Desacordo com os Governos", "ru": "Шииты в эпоху сокрытия: шииты, несовместимые с правительствами", "zh": "隐遁时代的什叶派：什叶派，与诸政权不相容", "hi": "ग़ैबत के दौर में शिया: शिया, सरकारों के साथ असंगत", "ja": "隠蔽の時代におけるシーア：シーア派は諸政権と相容れない", "id": "Syi'ah di Era Kegaiban: Kaum Syi'ah, Tidak Selaras dengan Pemerintahan-Pemerintahan"}, "titleEn": "The Shia in the Era of Occultation", "titleOrig": "شیعه در دوران غیبت: شیعیان، ناسازگار با حکومت‌ها", "author": "", "volumes": 1, "chapters": 29, "words": 33926, "rank": 4}, {"slug": "ba-saheb-quran-dar-bahar-quran", "collection": "tarid", "srcLang": "fa", "langs": ["en", "fa", "ar", "ur", "fr", "es", "pt", "ru", "zh", "hi", "ja", "id"], "titles": {"en": "With the Master of the Holy Qur'an in the Spring of the Holy Qur'an: 30 Parts of the Holy Qur'an and Mahdavi Allusions", "fa": "با صاحب قرآن در بهار قرآن: ۳۰ جزء قرآن و اشارات مهدوی", "ar": "مع صاحب القرآن في ربيع القرآن: ۳۰ جزءاً من القرآن وإشارات مهدوية", "ur": "صاحبِ قرآن کے ساتھ بہارِ قرآن میں: قرآن کریم کے ۳۰ پارے اور مہدوی اشارات", "fr": "Avec le maître du Saint Coran au printemps du Saint Coran : les 30 parties du Saint Coran et les indications mahdawies", "es": "Con el poseedor del Sagrado Corán en la primavera del Sagrado Corán: 30 partes del Sagrado Corán e indicaciones sobre el Mahdí", "pt": "Com o Senhor do Sagrado Alcorão na Primavera do Sagrado Alcorão: os 30 Juz’ do Sagrado Alcorão e as Indicações Mahdistas", "ru": "С обладателем Священного Корана в весну Священного Корана: 30 джузов Священного Корана и указания на Махди", "zh": "与古兰经之主同游古兰经之春：古兰经30卷及其迈赫迪征兆", "hi": "पवित्र क़ुरान के स्वामी के साथ पवित्र क़ुरान की बहार में: 30 हिस्से पवित्र क़ुरान और महदवी संकेत", "ja": "聖クルアーンの主とともに、聖クルアーンの春において：聖クルアーンの30のジュズとマフディーに関する示唆", "id": "Bersama Pemilik Al-Qur'an di Musim Semi Al-Qur'an: 30 Juz Al-Qur'an dan Isyarat-Isyarat Mahdawi"}, "titleEn": "With the Master of the Qur'an in the Spring of the Qur'an (30 Juz)", "titleOrig": "با صاحب قرآن در بهار قرآن: ۳۰ جزء قرآن و اشارات مهدوی", "author": "", "volumes": 1, "chapters": 30, "words": 13373, "rank": 4}, {"slug": "abaqat-al-anvar", "collection": "ghaemiyeh", "srcLang": "fa", "langs": ["fa"], "titles": {"en": "Abaqat al-Anvar", "fa": "عبقات الانوار في امامه الائمه الاطهار"}, "titleEn": "Abaqat al-Anvar", "titleOrig": "عبقات الانوار في امامه الائمه الاطهار", "author": "حامدحسین موسوی نیشابوری هندی لكهنوی", "volumes": 1, "chapters": 82, "words": 3477679, "rank": 5}, {"slug": "al-burhan-fi-tafsir-al-quran", "collection": "ghaemiyeh", "srcLang": "ar", "langs": ["ar"], "titles": {"en": "Al-Burhan fi Tafsir al-Quran", "ar": "البرهان في تفسير القرآن"}, "titleEn": "Al-Burhan fi Tafsir al-Quran", "titleOrig": "البرهان في تفسير القرآن", "author": "هاشم بن سلیمان بحرانی", "volumes": 5, "chapters": 119, "words": 1672615, "rank": 5}, {"slug": "al-ghadir", "collection": "ghaemiyeh", "srcLang": "ar", "langs": ["ar"], "titles": {"en": "Al-Ghadir", "ar": "الغدير"}, "titleEn": "Al-Ghadir", "titleOrig": "الغدير", "author": "عبدالحسین امینی ( علامه امینی )", "volumes": 12, "chapters": 717, "words": 1416519, "rank": 5}, {"slug": "al-ihtijaj", "collection": "ghaemiyeh", "srcLang": "ar", "langs": ["ar"], "titles": {"en": "Al-Ihtijaj", "ar": "الإحتجاج"}, "titleEn": "Al-Ihtijaj", "titleOrig": "الإحتجاج", "author": "ابومنصور احمد بن علی طبرسی ( صاحب احتجاج )", "volumes": 2, "chapters": 541, "words": 190235, "rank": 5}, {"slug": "al-irshad", "collection": "ghaemiyeh", "srcLang": "ar", "langs": ["ar"], "titles": {"en": "Al-Irshad", "ar": "الإرش‍اد ف‍ي م‍ع‍رف‍ة ح‍ج‍ج‌ ال‍ل‍ه‌ ع‍ل‍ی‌ ال‍ع‍ب‍اد"}, "titleEn": "Al-Irshad", "titleOrig": "الإرش‍اد ف‍ي م‍ع‍رف‍ة ح‍ج‍ج‌ ال‍ل‍ه‌ ع‍ل‍ی‌ ال‍ع‍ب‍اد", "author": "محمد بن  محمد بن نعمان شیخ مفید", "volumes": 2, "chapters": 114, "words": 155869, "rank": 5}, {"slug": "al-istibsar", "collection": "ghaemiyeh", "srcLang": "ar", "langs": ["ar"], "titles": {"en": "Al-Istibsar", "ar": "الاستبصار"}, "titleEn": "Al-Istibsar", "titleOrig": "الاستبصار", "author": "محمد بن حسن شیخ طوسی ( شیخ الطائفه )", "volumes": 4, "chapters": 30, "words": 398386, "rank": 5}, {"slug": "al-kafi", "collection": "ghaemiyeh", "srcLang": "ar", "langs": ["ar"], "titles": {"en": "Al-Kafi", "ar": "الكافي"}, "titleEn": "Al-Kafi", "titleOrig": "الكافي", "author": "محمد بن یعقوب شیخ كلینی", "volumes": 9, "chapters": 1676, "words": 1244463, "rank": 5}, {"slug": "al-luhuf", "collection": "ghaemiyeh", "srcLang": "ar", "langs": ["ar"], "titles": {"en": "Al-Luhuf", "ar": "اللهوف علی قتلی الطفوف : یا آهی سوزان بر مزار شهیدان"}, "titleEn": "Al-Luhuf", "titleOrig": "اللهوف علی قتلی الطفوف : یا آهی سوزان بر مزار شهیدان", "author": "سید رضی الدین علی بن موسی بن طاووس ابن طاووس", "volumes": 1, "chapters": 13, "words": 59164, "rank": 5}, {"slug": "al-lumaa-al-dimashqiya", "collection": "ghaemiyeh", "srcLang": "ar", "langs": ["ar"], "titles": {"en": "Al-Lumaa al-Dimashqiya", "ar": "اللمعة الدمشقية"}, "titleEn": "Al-Lumaa al-Dimashqiya", "titleOrig": "اللمعة الدمشقية", "author": "شمس الدین محمد بن مكی شهید اول", "volumes": 1, "chapters": 55, "words": 42790, "rank": 5}, {"slug": "al-mazar", "collection": "ghaemiyeh", "srcLang": "ar", "langs": ["ar"], "titles": {"en": "Al-Mazar", "ar": "المزار"}, "titleEn": "Al-Mazar", "titleOrig": "المزار", "author": "شمس الدین محمد بن مكی شهید اول", "volumes": 1, "chapters": 86, "words": 38080, "rank": 5}, {"slug": "al-muqni", "collection": "ghaemiyeh", "srcLang": "ar", "langs": ["ar"], "titles": {"en": "Al-Muqni", "ar": "المقنعه"}, "titleEn": "Al-Muqni", "titleOrig": "المقنعه", "author": "محمد بن  محمد بن نعمان شیخ مفید", "volumes": 1, "chapters": 385, "words": 138914, "rank": 5}, {"slug": "al-sahifa-al-sajjadiya", "collection": "ghaemiyeh", "srcLang": "ar", "langs": ["ar"], "titles": {"en": "Al-Sahifa al-Sajjadiya", "ar": "الصحيفة السجادية الكاملة من أدعیة الإمام زین العابدین عليه السلام"}, "titleEn": "Al-Sahifa al-Sajjadiya", "titleOrig": "الصحيفة السجادية الكاملة من أدعیة الإمام زین العابدین عليه السلام", "author": "جمعی از راویان", "volumes": 1, "chapters": 92, "words": 29865, "rank": 5}, {"slug": "al-tawhid", "collection": "ghaemiyeh", "srcLang": "ar", "langs": ["ar"], "titles": {"en": "Al-Tawhid", "ar": "التوحيد"}, "titleEn": "Al-Tawhid", "titleOrig": "التوحيد", "author": "محمد بن علی بن بابویه شیخ صدوق", "volumes": 1, "chapters": 73, "words": 113132, "rank": 5}, {"slug": "al-udda-fi-usul-al-fiqh", "collection": "ghaemiyeh", "srcLang": "ar", "langs": ["ar"], "titles": {"en": "Al-Udda fi Usul al-Fiqh", "ar": "العده  في  اصول  الفقه"}, "titleEn": "Al-Udda fi Usul al-Fiqh", "titleOrig": "العده  في  اصول  الفقه", "author": "محمد بن حسن شیخ طوسی ( شیخ الطائفه )", "volumes": 1, "chapters": 18, "words": 134977, "rank": 5}, {"slug": "amali-al-mufid", "collection": "ghaemiyeh", "srcLang": "ar", "langs": ["ar"], "titles": {"en": "Amali al-Mufid", "ar": "امالي المفيد"}, "titleEn": "Amali al-Mufid", "titleOrig": "امالي المفيد", "author": "محمد بن  محمد بن نعمان شیخ مفید", "volumes": 1, "chapters": 44, "words": 56340, "rank": 5}, {"slug": "amali-al-tusi", "collection": "ghaemiyeh", "srcLang": "ar", "langs": ["ar"], "titles": {"en": "Amali al-Tusi", "ar": "امالي الطوسي"}, "titleEn": "Amali al-Tusi", "titleOrig": "امالي الطوسي", "author": "محمد بن حسن شیخ طوسی ( شیخ الطائفه )", "volumes": 1, "chapters": 683, "words": 209975, "rank": 5}, {"slug": "aqaid-al-majlisi", "collection": "ghaemiyeh", "srcLang": "fa", "langs": ["fa"], "titles": {"en": "Aqaid al-Majlisi", "fa": "اعتقادات علامه مجلسي ( رضوان الله عليه ) - مناهج الحق و النجاه"}, "titleEn": "Aqaid al-Majlisi", "titleOrig": "اعتقادات علامه مجلسي ( رضوان الله عليه ) - مناهج الحق و النجاه", "author": "محمدباقر بن محمدتقی علامه مجلسی", "volumes": 1, "chapters": 61, "words": 39473, "rank": 5}, {"slug": "ayn-al-hayat", "collection": "ghaemiyeh", "srcLang": "fa", "langs": ["fa"], "titles": {"en": "Ayn al-Hayat", "fa": "عين الحيات"}, "titleEn": "Ayn al-Hayat", "titleOrig": "عين الحيات", "author": "محمدباقر بن محمدتقی علامه مجلسی", "volumes": 1, "chapters": 27, "words": 293722, "rank": 5}, {"slug": "bahar-al-anvar", "collection": "ghaemiyeh", "srcLang": "ar", "langs": ["ar"], "titles": {"en": "Bahar al-Anvar", "ar": "بحار الأنوار الجامعة لدرر أخبار الأئمة الأطهار"}, "titleEn": "Bahar al-Anvar", "titleOrig": "بحار الأنوار الجامعة لدرر أخبار الأئمة الأطهار", "author": "محمدباقر بن محمدتقی علامه مجلسی", "volumes": 111, "chapters": 0, "words": 0, "rank": 5}, {"slug": "haqq-al-yaqin", "collection": "ghaemiyeh", "srcLang": "fa", "langs": ["fa"], "titles": {"en": "Haqq al-Yaqin", "fa": "حق الیقین"}, "titleEn": "Haqq al-Yaqin", "titleOrig": "حق الیقین", "author": "محمدباقر بن محمدتقی علامه مجلسی", "volumes": 1, "chapters": 14, "words": 315419, "rank": 5}, {"slug": "hayat-al-qulub", "collection": "ghaemiyeh", "srcLang": "fa", "langs": ["fa"], "titles": {"en": "Hayat al-Qulub", "fa": "حیوة القلوب (حیات القلوب) تاریخ پیامبران و بعضی از قصه های قرآن"}, "titleEn": "Hayat al-Qulub", "titleOrig": "حیوة القلوب (حیات القلوب) تاریخ پیامبران و بعضی از قصه های قرآن", "author": "محمدباقر بن محمدتقی علامه مجلسی", "volumes": 1, "chapters": 224, "words": 2096155, "rank": 5}, {"slug": "hikmat-shahadat-sayyid-al-shuhada", "collection": "ghaemiyeh", "srcLang": "fa", "langs": ["fa"], "titles": {"en": "Hikmat Shahadat Sayyid al-Shuhada", "fa": "حکمت شهادت سيد الشهداء علیه السلام"}, "titleEn": "Hikmat Shahadat Sayyid al-Shuhada", "titleOrig": "حکمت شهادت سيد الشهداء علیه السلام", "author": "محمدباقر بن محمدتقی علامه مجلسی", "volumes": 1, "chapters": 24, "words": 24172, "rank": 5}, {"slug": "hilyat-al-muttaqin", "collection": "ghaemiyeh", "srcLang": "fa", "langs": ["fa"], "titles": {"en": "Hilyat al-Muttaqin", "fa": "حليه المتقين"}, "titleEn": "Hilyat al-Muttaqin", "titleOrig": "حليه المتقين", "author": "محمدباقر بن محمدتقی علامه مجلسی", "volumes": 1, "chapters": 219, "words": 161171, "rank": 5}, {"slug": "jalal-al-uyun-674", "collection": "ghaemiyeh", "srcLang": "fa", "langs": ["fa"], "titles": {"en": "Jalal al-Uyun", "fa": "جلاء العیون"}, "titleEn": "Jalal al-Uyun", "titleOrig": "جلاء العیون", "author": "محمدباقر بن محمدتقی علامه مجلسی", "volumes": 1, "chapters": 88, "words": 351991, "rank": 5}, {"slug": "jalal-al-uyun-18747", "collection": "ghaemiyeh", "srcLang": "fa", "langs": ["fa"], "titles": {"en": "Jalal al-Uyun (with Maqtal)", "fa": "جلاء العیون تاریخ چهارده معصوم علیهم السلام و مقتل سيد الشهداء علیه السلام"}, "titleEn": "Jalal al-Uyun (with Maqtal)", "titleOrig": "جلاء العیون تاریخ چهارده معصوم علیهم السلام و مقتل سيد الشهداء علیه السلام", "author": "محمدباقر بن محمدتقی علامه مجلسی", "volumes": 1, "chapters": 89, "words": 207667, "rank": 5}, {"slug": "jam-al-saadat", "collection": "ghaemiyeh", "srcLang": "ar", "langs": ["ar"], "titles": {"en": "Jam al-Saadat", "ar": "جامع السعادات"}, "titleEn": "Jam al-Saadat", "titleOrig": "جامع السعادات", "author": "ملا محمد مهدی نراقی", "volumes": 3, "chapters": 43, "words": 270184, "rank": 5}, {"slug": "kamal-al-din", "collection": "ghaemiyeh", "srcLang": "ar", "langs": ["ar"], "titles": {"en": "Kamal al-Din", "ar": "كمال الدين و تمام النعمة"}, "titleEn": "Kamal al-Din", "titleOrig": "كمال الدين و تمام النعمة", "author": "محمد بن علی بن بابویه شیخ صدوق", "volumes": 2, "chapters": 122, "words": 189990, "rank": 5}, {"slug": "kamil-al-ziyarat", "collection": "ghaemiyeh", "srcLang": "ar", "langs": ["ar"], "titles": {"en": "Kamil al-Ziyarat", "ar": "کامل الزیارات"}, "titleEn": "Kamil al-Ziyarat", "titleOrig": "کامل الزیارات", "author": "ابوالقاسم جعفربن محمد بن قولویه", "volumes": 1, "chapters": 128, "words": 82371, "rank": 5}, {"slug": "kashf-al-ghumma", "collection": "ghaemiyeh", "srcLang": "ar", "langs": ["ar"], "titles": {"en": "Kashf al-Ghumma", "ar": "كشف الغمه في معرفه الائمه ( عليه السلام )"}, "titleEn": "Kashf al-Ghumma", "titleOrig": "كشف الغمه في معرفه الائمه ( عليه السلام )", "author": "علی بن عیسی اربلی", "volumes": 4, "chapters": 117, "words": 481554, "rank": 5}, {"slug": "kashf-al-murad", "collection": "ghaemiyeh", "srcLang": "ar", "langs": ["ar"], "titles": {"en": "Kashf al-Murad", "ar": "كشف المراد في شرح تجريد الاعتقاد"}, "titleEn": "Kashf al-Murad", "titleOrig": "كشف المراد في شرح تجريد الاعتقاد", "author": "محمد بن محمد بن حسن خواجه نصیرالدین طوسی", "volumes": 1, "chapters": 61, "words": 179425, "rank": 5}, {"slug": "khatimat-al-mustadrik", "collection": "ghaemiyeh", "srcLang": "ar", "langs": ["ar"], "titles": {"en": "Khatimat al-Mustadrik", "ar": "خاتمه مستدرك الوسائل"}, "titleEn": "Khatimat al-Mustadrik", "titleOrig": "خاتمه مستدرك الوسائل", "author": "میرزا حسین محدث نوری", "volumes": 9, "chapters": 2505, "words": 659912, "rank": 5}, {"slug": "mafatih-al-jinan", "collection": "ghaemiyeh", "srcLang": "ar", "langs": ["ar"], "titles": {"en": "Mafatih al-Jinan", "ar": "مفاتيح الجنان و تعليقات جديدة"}, "titleEn": "Mafatih al-Jinan", "titleOrig": "مفاتيح الجنان و تعليقات جديدة", "author": "عباس قمی", "volumes": 1, "chapters": 57, "words": 170303, "rank": 5}, {"slug": "man-la-yahduruh-al-faqih", "collection": "ghaemiyeh", "srcLang": "ar", "langs": ["ar"], "titles": {"en": "Man La Yahduruh al-Faqih", "ar": "من لا يحضره الفقيه"}, "titleEn": "Man La Yahduruh al-Faqih", "titleOrig": "من لا يحضره الفقيه", "author": "محمد بن علی بن بابویه شیخ صدوق", "volumes": 4, "chapters": 719, "words": 445839, "rank": 5}, {"slug": "maqasid-ali", "collection": "ghaemiyeh", "srcLang": "fa", "langs": ["fa"], "titles": {"en": "Maqasid Ali", "fa": "مقاصد علیه در بیان مراد چهار آیه از قرآن کریم"}, "titleEn": "Maqasid Ali", "titleOrig": "مقاصد علیه در بیان مراد چهار آیه از قرآن کریم", "author": "عبدالحسین امینی ( علامه امینی )", "volumes": 1, "chapters": 168, "words": 172982, "rank": 5}, {"slug": "masar-al-shia", "collection": "ghaemiyeh", "srcLang": "ar", "langs": ["ar"], "titles": {"en": "Masar al-Shia", "ar": "مسار الشیعة في مختصر تواریخ الشریعة"}, "titleEn": "Masar al-Shia", "titleOrig": "مسار الشیعة في مختصر تواریخ الشریعة", "author": "محمد بن  محمد بن نعمان شیخ مفید", "volumes": 1, "chapters": 17, "words": 6338, "rank": 5}, {"slug": "mikyal-al-makarim", "collection": "ghaemiyeh", "srcLang": "ar", "langs": ["ar"], "titles": {"en": "Mikyal al-Makarim", "ar": "مكيال المكارم في فوائد الدعاء للقائم ( عجل الله فرجه الشريف )"}, "titleEn": "Mikyal al-Makarim", "titleOrig": "مكيال المكارم في فوائد الدعاء للقائم ( عجل الله فرجه الشريف )", "author": "محمد تقی موسوی اصفهانی (فقیه احمد آبادی)", "volumes": 1, "chapters": 32, "words": 271701, "rank": 5}, {"slug": "misbah-al-mutahajjad", "collection": "ghaemiyeh", "srcLang": "ar", "langs": ["ar"], "titles": {"en": "Misbah al-Mutahajjad", "ar": "مصباح المتهجد"}, "titleEn": "Misbah al-Mutahajjad", "titleOrig": "مصباح المتهجد", "author": "محمد بن حسن شیخ طوسی ( شیخ الطائفه )", "volumes": 1, "chapters": 29, "words": 207857, "rank": 5}, {"slug": "mishkat-al-anwar", "collection": "ghaemiyeh", "srcLang": "fa", "langs": ["fa"], "titles": {"en": "Mishkat al-Anwar", "fa": "مشكاه الانوار مجلسي"}, "titleEn": "Mishkat al-Anwar", "titleOrig": "مشكاه الانوار مجلسي", "author": "محمدباقر بن محمدتقی علامه مجلسی", "volumes": 1, "chapters": 22, "words": 49201, "rank": 5}, {"slug": "mustadrik-al-wasail", "collection": "ghaemiyeh", "srcLang": "ar", "langs": ["ar"], "titles": {"en": "Mustadrik al-Wasail", "ar": "مستدرك الوسائل"}, "titleEn": "Mustadrik al-Wasail", "titleOrig": "مستدرك الوسائل", "author": "میرزا حسین محدث نوری", "volumes": 30, "chapters": 0, "words": 0, "rank": 5}, {"slug": "shabhaye-pishavar", "collection": "ghaemiyeh", "srcLang": "fa", "langs": ["fa"], "titles": {"en": "Shabhaye Pishavar", "fa": "شبهاي پيشاور"}, "titleEn": "Shabhaye Pishavar", "titleOrig": "شبهاي پيشاور", "author": "سلطان الواعظین شیرازی", "volumes": 3, "chapters": 566, "words": 371457, "rank": 5}, {"slug": "sharh-khutbat-al-tawhid", "collection": "ghaemiyeh", "srcLang": "fa", "langs": ["fa"], "titles": {"en": "Sharh Khutbat al-Tawhid", "fa": "شرح خطبه توحيديه"}, "titleEn": "Sharh Khutbat al-Tawhid", "titleOrig": "شرح خطبه توحيديه", "author": "محمدباقربن محمدتقي مجلسي", "volumes": 1, "chapters": 46, "words": 19034, "rank": 5}, {"slug": "tafsir-ahl-al-bayt", "collection": "ghaemiyeh", "srcLang": "ar", "langs": ["ar"], "titles": {"en": "Tafsir Ahl al-Bayt", "ar": "تفسير اهل البيت عليهم السلام"}, "titleEn": "Tafsir Ahl al-Bayt", "titleOrig": "تفسير اهل البيت عليهم السلام", "author": "نجاح الطائی", "volumes": 25, "chapters": 536, "words": 1685964, "rank": 5}, {"slug": "tahdhib-al-ahkam", "collection": "ghaemiyeh", "srcLang": "ar", "langs": ["ar"], "titles": {"en": "Tahdhib al-Ahkam", "ar": "تهذيب الاحكام"}, "titleEn": "Tahdhib al-Ahkam", "titleOrig": "تهذيب الاحكام", "author": "محمد بن حسن شیخ طوسی ( شیخ الطائفه )", "volumes": 10, "chapters": 438, "words": 1205300, "rank": 5}, {"slug": "tawhid-mufazzal", "collection": "ghaemiyeh", "srcLang": "fa", "langs": ["fa"], "titles": {"en": "Tawhid Mufazzal", "fa": "توحيد مفضل ، ترجمه علامه مجلسی"}, "titleEn": "Tawhid Mufazzal", "titleOrig": "توحيد مفضل ، ترجمه علامه مجلسی", "author": "محمدباقر بن محمدتقی علامه مجلسی", "volumes": 1, "chapters": 155, "words": 54198, "rank": 5}, {"slug": "tazkirat-al-aaimma", "collection": "ghaemiyeh", "srcLang": "fa", "langs": ["fa"], "titles": {"en": "Tazkirat al-Aaimma", "fa": "تذکرة الائمة معصومین علیهم السلام"}, "titleEn": "Tazkirat al-Aaimma", "titleOrig": "تذکرة الائمة معصومین علیهم السلام", "author": "محمدباقر بن محمدتقی علامه مجلسی", "volumes": 1, "chapters": 23, "words": 56130, "rank": 5}, {"slug": "tohf-al-aqul", "collection": "ghaemiyeh", "srcLang": "ar", "langs": ["ar"], "titles": {"en": "Tohf al-Aqul", "ar": "تحف العقول عن آل الرسول صلي الله عليه و آله"}, "titleEn": "Tohf al-Aqul", "titleOrig": "تحف العقول عن آل الرسول صلي الله عليه و آله", "author": "الحسن بن علي ابن شعبة الحراني", "volumes": 1, "chapters": 27, "words": 125527, "rank": 5}, {"slug": "tohfat-al-zair", "collection": "ghaemiyeh", "srcLang": "fa", "langs": ["fa"], "titles": {"en": "Tohfat al-Zair", "fa": "تحفه الزائر"}, "titleEn": "Tohfat al-Zair", "titleOrig": "تحفه الزائر", "author": "محمدباقر بن محمدتقی علامه مجلسی", "volumes": 1, "chapters": 109, "words": 207386, "rank": 5}, {"slug": "wasail-al-shia", "collection": "ghaemiyeh", "srcLang": "ar", "langs": ["ar"], "titles": {"en": "Wasail al-Shia", "ar": "وسائل الشيعه الي تحصيل مسائل الشريعه"}, "titleEn": "Wasail al-Shia", "titleOrig": "وسائل الشيعه الي تحصيل مسائل الشريعه", "author": "محمد بن حسن حر عاملی", "volumes": 31, "chapters": 0, "words": 0, "rank": 5}];
+    const UI = {"en": {"siteTitle": "OpenShiaLib", "siteSub": "Open-Access Multilingual Islamic Reference Library", "heroBadge": "Start Here · Introductory Journey", "heroCta": "Begin the Journey", "heroTitle": "An open library of primary texts — readable online, in print PDF, and EPUB 3.", "heroDesc": "Explore canonical classical works, curated studies, and an introductory narrative guide — cleanly structured and freely accessible in up to 12 languages.", "statBooks": "Reference Books", "statMulti": "12-Language Editions", "statEditions": "Language Editions", "statFormats": "Web · EPUB 3 · Print PDF", "searchPlaceholder": "Search by title, original name, or slug...", "filterAll": "All Books", "filterMulti": "12 Languages", "filterIntro": "Independent", "filterTarid": "Tarid", "filterGhaemiyeh": "Classical Archive", "colIndependent": "Independent", "colTarid": "Tarid", "colGhaemiyeh": "Classical Archive", "readOnline": "Read Online", "epub": "EPUB", "pdf": "PDF", "repo": "Source", "chapters": "ch.", "volumes": "vol.", "langsCount": "langs", "noResults": "No books match your filter.", "charterTitle": "Neutral Reference Archive — Publication Is Not Endorsement", "charterBody": "All texts are published as open-access research references so readers and scholars can verify sources directly, without judgement, censorship, or coercion.", "footerTools": "Built with eshia-tools", "themeToggle": "Theme"}, "fa": {"siteTitle": "OpenShiaLib", "siteSub": "کتابخانهٔ آزاد و چندزبانهٔ متون مرجع اسلامی", "heroBadge": "از اینجا شروع کنید · مدخل آشنایی", "heroCta": "آغاز سفر", "heroTitle": "کتابخانهٔ آزادِ متون مرجع؛ خواندنی در وب، PDF چاپی و EPUB 3.", "heroDesc": "مجموعه‌ای از متون کهن، پژوهش‌های منظم و مدخل داستانی آشنایی با مسیر — ساختاریافته، رایگان و در دسترس تا ۱۲ زبان زندهٔ دنیا.", "statBooks": "کتاب مرجع", "statMulti": "کتاب ۱۲زبانه", "statEditions": "نسخهٔ زبانی", "statFormats": "وب · EPUB 3 · PDF چاپی", "searchPlaceholder": "جست‌وجو بر اساس عنوان فارسی، عربی، انگلیسی یا نام مخزن...", "filterAll": "همهٔ کتاب‌ها", "filterMulti": "۱۲زبانه", "filterIntro": "مستقل", "filterTarid": "مجموعهٔ طرید", "filterGhaemiyeh": "بایگانی کهن", "colIndependent": "مستقل", "colTarid": "طرید", "colGhaemiyeh": "بایگانی کهن", "readOnline": "مطالعهٔ آنلاین", "epub": "EPUB", "pdf": "PDF", "repo": "مخزن", "chapters": "فصل", "volumes": "جلد", "langsCount": "زبان", "noResults": "کتابی با این جست‌وجو یافت نشد.", "charterTitle": "بایگانی مرجع بی‌طرف — انتشار به معنای تأیید نیست", "charterBody": "تمام متون صرفاً به‌عنوان مرجع آزاد پژوهشی منتشر شده‌اند تا خوانندگان و پژوهشگران بتوانند منابع را مستقیم بررسی کنند؛ بدون قضاوت، سانسور یا اجبار.", "footerTools": "ساخته‌شده با eshia-tools", "themeToggle": "پوسته"}, "ar": {"siteTitle": "OpenShiaLib", "siteSub": "المكتبة المرجعية الإسلامية المفتوحة متعددة اللغات", "heroBadge": "ابدأ من هنا · مدخل تعريفي", "heroCta": "ابدأ الرحلة", "heroTitle": "مكتبة مفتوحة للنصوص المرجعية؛ للقراءة عبر الويب وPDF وEPUB 3.", "heroDesc": "استكشف أمهات المصادر الكلاسيكية والدراسات المنظمة ومدخلاً قصصياً للتعرف على الطريق — بهيكلة نظيفة ومتاحة مجاناً حتى ١٢ لغة.", "statBooks": "كتاباً مرجعياً", "statMulti": "إصداراً بـ ١٢ لغة", "statEditions": "نسخة لغوية", "statFormats": "ويب · EPUB 3 · PDF", "searchPlaceholder": "ابحث بالعنوان أو الاسم الأصلي...", "filterAll": "جميع الكتب", "filterMulti": "١٢ لغة", "filterIntro": "مستقل", "filterTarid": "مجموعة طريد", "filterGhaemiyeh": "الأرشيف التراثي", "colIndependent": "مستقل", "colTarid": "طريد", "colGhaemiyeh": "الأرشيف التراثي", "readOnline": "اقرأ مباشرة", "epub": "EPUB", "pdf": "PDF", "repo": "المصدر", "chapters": "فصل", "volumes": "مجلد", "langsCount": "لغات", "noResults": "لا توجد كتب مطابقة للبحث.", "charterTitle": "أرشيف مرجعي محايد — النشر لا يعني التأييد", "charterBody": "تُنشر هذه النصوص كمراجع بحثية مفتوحة لتمكين القراء والباحثين من التحقق المباشر من المصادر دون حكم أو رقابة أو إلزام.", "footerTools": "أُنشئ عبر eshia-tools", "themeToggle": "المظهر"}, "ur": {"siteTitle": "OpenShiaLib", "siteSub": "آزاد کثیراللسانی اسلامی حوالہ جاتی کتب خانہ", "heroBadge": "یہاں سے شروع کریں · تعارفی سفر", "heroCta": "سفر شروع کریں", "heroTitle": "بنیادی متون کا آزاد کتب خانہ — آن لائن، EPUB 3 اور پرنٹ PDF میں۔", "heroDesc": "کلاسیکی مراجع، مرتب مطالعے اور تعارفی فکری سفر دریافت کریں — صاف ساخت کے ساتھ ۱۲ زبانوں تک مفت دستیاب۔", "statBooks": "حوالہ کتب", "statMulti": "۱۲ لسانی کتب", "statEditions": "لسانی ایڈیشن", "statFormats": "ویب · EPUB 3 · PDF", "searchPlaceholder": "عنوان یا اصل نام سے تلاش کریں...", "filterAll": "تمام کتب", "filterMulti": "۱۲ زبانیں", "filterIntro": "آزاد", "filterTarid": "مجموعہ طرید", "filterGhaemiyeh": "کلاسیکی ذخیرہ", "colIndependent": "آزاد", "colTarid": "طرید", "colGhaemiyeh": "کلاسیکی ذخیرہ", "readOnline": "آن لائن پڑھیں", "epub": "EPUB", "pdf": "PDF", "repo": "ماخذ", "chapters": "ابواب", "volumes": "جلد", "langsCount": "زبانیں", "noResults": "تلاش کے مطابق کوئی کتاب نہیں ملی۔", "charterTitle": "غیر جانبدار حوالہ جاتی ذخیرہ — اشاعت تائید نہیں", "charterBody": "تمام متون محض تحقیقی حوالہ کے طور پر شائع کیے گئے ہیں تاکہ قارئین براہِ راست اصل ماخذ کی جانچ کر سکیں۔", "footerTools": "eshia-tools سے تیار کردہ", "themeToggle": "تھیم"}, "fr": {"siteTitle": "OpenShiaLib", "siteSub": "Bibliothèque de référence islamique multilingue en libre accès", "heroBadge": "Commencer ici · Voyage introductif", "heroCta": "Commencer le voyage", "heroTitle": "Une bibliothèque ouverte de textes sources — en ligne, PDF et EPUB 3.", "heroDesc": "Explorez les grands classiques, des études thématiques et un récit d'introduction, structurés et accessibles librement jusqu'en 12 langues.", "statBooks": "Ouvrages", "statMulti": "Éditions en 12 langues", "statEditions": "Éditions linguistiques", "statFormats": "Web · EPUB 3 · PDF", "searchPlaceholder": "Rechercher par titre ou identifiant...", "filterAll": "Tous les livres", "filterMulti": "12 langues", "filterIntro": "Indépendant", "filterTarid": "Tarid", "filterGhaemiyeh": "Archives classiques", "colIndependent": "Indépendant", "colTarid": "Tarid", "colGhaemiyeh": "Archives classiques", "readOnline": "Lire en ligne", "epub": "EPUB", "pdf": "PDF", "repo": "Source", "chapters": "ch.", "volumes": "vol.", "langsCount": "langues", "noResults": "Aucun ouvrage ne correspond à votre recherche.", "charterTitle": "Archive de référence neutre — Publier n'est pas approuver", "charterBody": "Les textes sont publiés à titre de référence de recherche afin de permettre une vérification directe des sources, sans jugement ni censure.", "footerTools": "Généré avec eshia-tools", "themeToggle": "Thème"}, "es": {"siteTitle": "OpenShiaLib", "siteSub": "Biblioteca islámica de referencia multilingüe de acceso abierto", "heroBadge": "Empieza aquí · Viaje introductorio", "heroCta": "Comenzar el viaje", "heroTitle": "Una biblioteca abierta de textos primarios — web, PDF y EPUB 3.", "heroDesc": "Explora obras clásicas, estudios temáticos y una guía narrativa introductoria, accesibles gratuitamente hasta en 12 idiomas.", "statBooks": "Libros", "statMulti": "Ediciones en 12 idiomas", "statEditions": "Ediciones lingüísticas", "statFormats": "Web · EPUB 3 · PDF", "searchPlaceholder": "Buscar por título o nombre original...", "filterAll": "Todos", "filterMulti": "12 idiomas", "filterIntro": "Independiente", "filterTarid": "Tarid", "filterGhaemiyeh": "Archivo clásico", "colIndependent": "Independiente", "colTarid": "Tarid", "colGhaemiyeh": "Archivo clásico", "readOnline": "Leer en línea", "epub": "EPUB", "pdf": "PDF", "repo": "Fuente", "chapters": "cap.", "volumes": "vol.", "langsCount": "idiomas", "noResults": "No se encontraron libros.", "charterTitle": "Archivo neutral de referencia — Publicar no es avalar", "charterBody": "Todos los textos se publican como referencia abierta para la investigación y verificación directa de fuentes, sin juicios ni censura.", "footerTools": "Creado con eshia-tools", "themeToggle": "Tema"}, "pt": {"siteTitle": "OpenShiaLib", "siteSub": "Biblioteca islâmica de referência multilíngue de acesso aberto", "heroBadge": "Comece aqui · Jornada introdutória", "heroCta": "Iniciar a jornada", "heroTitle": "Uma biblioteca aberta de textos primários — web, PDF e EPUB 3.", "heroDesc": "Explore obras clássicas, estudos curados e um guia narrativo introdutório, acessíveis gratuitamente em até 12 idiomas.", "statBooks": "Livros", "statMulti": "Edições em 12 idiomas", "statEditions": "Edições linguísticas", "statFormats": "Web · EPUB 3 · PDF", "searchPlaceholder": "Pesquisar por título ou nome original...", "filterAll": "Todos", "filterMulti": "12 idiomas", "filterIntro": "Independente", "filterTarid": "Tarid", "filterGhaemiyeh": "Arquivo clássico", "colIndependent": "Independente", "colTarid": "Tarid", "colGhaemiyeh": "Arquivo clássico", "readOnline": "Ler online", "epub": "EPUB", "pdf": "PDF", "repo": "Fonte", "chapters": "cap.", "volumes": "vol.", "langsCount": "idiomas", "noResults": "Nenhum livro encontrado.", "charterTitle": "Arquivo neutro de referência — Publicação não é endosso", "charterBody": "Todos os textos são publicados como referência aberta de pesquisa para verificação direta das fontes, sem julgamento ou censura.", "footerTools": "Gerado com eshia-tools", "themeToggle": "Tema"}, "ru": {"siteTitle": "OpenShiaLib", "siteSub": "Открытая многоязычная исламская справочная библиотека", "heroBadge": "Начните здесь · Вводное путешествие", "heroCta": "Начать путь", "heroTitle": "Открытая библиотека первоисточников — веб, PDF и EPUB 3.", "heroDesc": "Изучайте классические труды, тематические исследования и вводное повествование — свободно и вплоть до 12 языков.", "statBooks": "Книг", "statMulti": "Изданий на 12 языках", "statEditions": "Языковых изданий", "statFormats": "Веб · EPUB 3 · PDF", "searchPlaceholder": "Поиск по названию...", "filterAll": "Все книги", "filterMulti": "12 языков", "filterIntro": "Независимые", "filterTarid": "Тарид", "filterGhaemiyeh": "Классический архив", "colIndependent": "Независимое", "colTarid": "Тарид", "colGhaemiyeh": "Классический архив", "readOnline": "Читать онлайн", "epub": "EPUB", "pdf": "PDF", "repo": "Исходник", "chapters": "гл.", "volumes": "т.", "langsCount": "яз.", "noResults": "Книги по запросу не найдены.", "charterTitle": "Нейтральный справочный архив — публикация не означает одобрение", "charterBody": "Тексты публикуются исключительно как открытые исследовательские источники для прямой проверки фактов без цензуры и оценок.", "footerTools": "Создано с eshia-tools", "themeToggle": "Тема"}, "zh": {"siteTitle": "OpenShiaLib", "siteSub": "开放获取多语种伊斯兰文献参考图书馆", "heroBadge": "由此启程 · 入门导读", "heroCta": "开启旅程", "heroTitle": "开放的经典文献图书馆 — 支持网页阅读、印刷版 PDF 与 EPUB 3。", "heroDesc": "探索经典原典、专题研究与入门叙事指南，结构清晰，免费提供多达 12 种语言版本。", "statBooks": "部文献", "statMulti": "部12语版本", "statEditions": "种语言版", "statFormats": "网页 · EPUB 3 · PDF", "searchPlaceholder": "按书名或原名搜索...", "filterAll": "全部书籍", "filterMulti": "12种语言", "filterIntro": "独立出版", "filterTarid": "塔里德系列", "filterGhaemiyeh": "经典文献库", "colIndependent": "独立出版", "colTarid": "塔里德", "colGhaemiyeh": "经典文献库", "readOnline": "在线阅读", "epub": "EPUB", "pdf": "PDF", "repo": "源码", "chapters": "章", "volumes": "卷", "langsCount": "语种", "noResults": "未找到匹配的书籍。", "charterTitle": "中立参考档案馆 — 发布不代表背书", "charterBody": "所有文本仅作为开放研究参考资料发布，以便读者与学者直接查证原始文献，不作评判或审查。", "footerTools": "由 eshia-tools 构建", "themeToggle": "主题"}, "hi": {"siteTitle": "OpenShiaLib", "siteSub": "मुक्त-पहुँच बहुभाषी इस्लामी संदर्भ पुस्तकालय", "heroBadge": "यहाँ से शुरू करें · परिचयात्मक यात्रा", "heroCta": "यात्रा आरंभ करें", "heroTitle": "मूल ग्रंथों का मुक्त पुस्तकालय — वेब, PDF और EPUB 3 में।", "heroDesc": "प्राचीन संदर्भ ग्रंथ, विषयगत अध्ययन और परिचयात्मक कथा-मार्गदर्शिका — 12 भाषाओं तक निःशुल्क उपलब्ध।", "statBooks": "संदर्भ ग्रंथ", "statMulti": "12-भाषी संस्करण", "statEditions": "भाषी संस्करण", "statFormats": "वेब · EPUB 3 · PDF", "searchPlaceholder": "शीर्षक या मूल नाम से खोजें...", "filterAll": "सभी पुस्तकें", "filterMulti": "12 भाषाएँ", "filterIntro": "स्वतंत्र", "filterTarid": "तरीद संग्रह", "filterGhaemiyeh": "क्लासिकल संग्रह", "colIndependent": "स्वतंत्र", "colTarid": "तरीद", "colGhaemiyeh": "क्लासिकल संग्रह", "readOnline": "ऑनलाइन पढ़ें", "epub": "EPUB", "pdf": "PDF", "repo": "स्रोत", "chapters": "अध्याय", "volumes": "खंड", "langsCount": "भाषाएँ", "noResults": "कोई पुस्तक नहीं मिली।", "charterTitle": "तटस्थ संदर्भ अभिलेखागार — प्रकाशन अनुमोदन नहीं है", "charterBody": "सभी ग्रंथ केवल शोध-संदर्भ के रूप में प्रकाशित हैं ताकि पाठक और शोधकर्ता मूल स्रोतों की प्रत्यक्ष जाँच कर सकें।", "footerTools": "eshia-tools द्वारा निर्मित", "themeToggle": "थीम"}, "ja": {"siteTitle": "OpenShiaLib", "siteSub": "オープンアクセス多言語イスラーム参照図書館", "heroBadge": "ここから始める · 入門の旅", "heroCta": "旅を始める", "heroTitle": "一次資料のオープン図書館 — ウェブ・印刷PDF・EPUB 3対応。", "heroDesc": "古典原典、テーマ別研究、物語形式の入門書を最大12言語で無料公開しています。", "statBooks": "収録書", "statMulti": "12言語版", "statEditions": "言語エディション", "statFormats": "Web · EPUB 3 · PDF", "searchPlaceholder": "書名・原題で検索...", "filterAll": "すべて", "filterMulti": "12言語", "filterIntro": "独立版", "filterTarid": "タリード叢書", "filterGhaemiyeh": "古典アーカイブ", "colIndependent": "独立版", "colTarid": "タリード", "colGhaemiyeh": "古典アーカイブ", "readOnline": "オンラインで読む", "epub": "EPUB", "pdf": "PDF", "repo": "ソース", "chapters": "章", "volumes": "巻", "langsCount": "言語", "noResults": "該当する書籍が見つかりません。", "charterTitle": "中立的な研究参照アーカイブ — 公開は承認を意味しません", "charterBody": "すべてのテキストは読者・研究者が原典を直接検証できるよう、判断や検閲なしに研究参照資料として公開されています。", "footerTools": "eshia-tools で生成", "themeToggle": "テーマ"}, "id": {"siteTitle": "OpenShiaLib", "siteSub": "Perpustakaan Referensi Islam Multibahasa Akses Terbuka", "heroBadge": "Mulai di Sini · Perjalanan Pengantar", "heroCta": "Mulai Perjalanan", "heroTitle": "Perpustakaan terbuka teks rujukan primer — web, PDF cetak, dan EPUB 3.", "heroDesc": "Jelajahi karya klasik utama, kajian terkurasi, dan panduan naratif pengantar — tersedia gratis hingga dalam 12 bahasa.", "statBooks": "Buku Rujukan", "statMulti": "Edisi 12 Bahasa", "statEditions": "Edisi Bahasa", "statFormats": "Web · EPUB 3 · PDF", "searchPlaceholder": "Cari berdasarkan judul atau nama asli...", "filterAll": "Semua Buku", "filterMulti": "12 Bahasa", "filterIntro": "Independen", "filterTarid": "Tarid", "filterGhaemiyeh": "Arsip Klasik", "colIndependent": "Independen", "colTarid": "Tarid", "colGhaemiyeh": "Arsip Klasik", "readOnline": "Baca Online", "epub": "EPUB", "pdf": "PDF", "repo": "Sumber", "chapters": "bab", "volumes": "jil.", "langsCount": "bahasa", "noResults": "Tidak ada buku yang cocok.", "charterTitle": "Arsip Referensi Netral — Publikasi Bukan Pengesahan", "charterBody": "Seluruh teks diterbitkan sebagai referensi penelitian terbuka agar pembaca dan peneliti dapat memverifikasi sumber secara langsung.", "footerTools": "Dibangun dengan eshia-tools", "themeToggle": "Tema"}};
+    const LANG_LABELS = {"en": "English", "fa": "فارسی", "ar": "العربية", "ur": "اردو", "fr": "Français", "es": "Español", "pt": "Português", "ru": "Русский", "zh": "中文", "hi": "हिन्दी", "ja": "日本語", "id": "Bahasa Indonesia"};
+    const RTL = new Set(['fa', 'ar', 'ur']);
+    const BASE = 'https://openshialib.github.io';
+    const GH = 'https://github.com/OpenShiaLib';
+
+    let state = { lang: 'en', filter: 'all', q: '' };
+
+    function detectLang() {
+      const params = new URLSearchParams(location.search);
+      const p = (params.get('lang') || '').toLowerCase();
+      if (UI[p]) return p;
+      const saved = localStorage.getItem('openshialib_lang');
+      if (saved && UI[saved]) return saved;
+      const nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
+      return UI[nav] ? nav : 'en';
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem('openshialib_theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = saved || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    }
+
+    function bookTitleFor(book, lang) {
+      if (book.titles && book.titles[lang]) return book.titles[lang];
+      if (lang === 'fa' || lang === 'ar' || lang === 'ur') return book.titleOrig || book.titleEn;
+      return book.titleEn || book.titleOrig;
+    }
+
+    function bookSubFor(book, lang) {
+      const main = bookTitleFor(book, lang);
+      const other = (main === book.titleOrig) ? book.titleEn : book.titleOrig;
+      const parts = [];
+      if (other && other !== main) parts.push(other);
+      if (book.author) parts.push(book.author);
+      return parts.join(' · ');
+    }
+
+    function preferredLangForBook(book, uiLang) {
+      if (book.langs.includes(uiLang)) return uiLang;
+      if (book.langs.includes('en')) return 'en';
+      return book.srcLang || book.langs[0] || 'fa';
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function renderAll() {
+      const L = UI[state.lang] || UI.en;
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = RTL.has(state.lang) ? 'rtl' : 'ltr';
+      document.getElementById('ui-site-title').textContent = L.siteTitle;
+      document.getElementById('ui-site-sub').textContent = L.siteSub;
+      document.getElementById('ui-hero-title').textContent = L.heroTitle;
+      document.getElementById('ui-hero-desc').textContent = L.heroDesc;
+      document.getElementById('search-input').placeholder = L.searchPlaceholder;
+      document.getElementById('ui-charter-title').textContent = L.charterTitle;
+      document.getElementById('ui-charter-body').textContent = L.charterBody;
+      document.getElementById('ui-footer-tools').textContent = L.footerTools;
+
+      const totalMulti = BOOKS.filter(b => b.langs.length >= 12).length;
+      const totalEditions = BOOKS.reduce((acc, b) => acc + b.langs.length, 0);
+      document.getElementById('stats-row').innerHTML = `
+        <div class="stat-pill"><span class="stat-num">${BOOKS.length}</span><span class="stat-lbl">${esc(L.statBooks)}</span></div>
+        <div class="stat-pill"><span class="stat-num">${totalMulti}</span><span class="stat-lbl">${esc(L.statMulti)}</span></div>
+        <div class="stat-pill"><span class="stat-num">${totalEditions}</span><span class="stat-lbl">${esc(L.statEditions)}</span></div>
+      `;
+
+      // Spotlight: seekers-compass
+      const gw = BOOKS.find(b => b.slug === 'seekers-compass') || BOOKS[0];
+      const gwLang = preferredLangForBook(gw, state.lang);
+      const gwTitle = bookTitleFor(gw, state.lang);
+      const gwOther = (gwTitle === gw.titleOrig) ? gw.titleEn : gw.titleOrig;
+      const gwRead = `${BASE}/${gw.slug}/${gwLang}/`;
+      const gwEpub = `${GH}/${gw.slug}/releases/latest/download/${gw.slug}-${gwLang}.epub`;
+      const gwPdf = `${GH}/${gw.slug}/releases/latest/download/${gw.slug}-${gwLang}.pdf`;
+      document.getElementById('spotlight').innerHTML = `
+        <span class="spot-badge">★ ${esc(L.heroBadge)}</span>
+        <div>
+          <h2 class="spot-title">${esc(gwTitle)}</h2>
+          <div class="spot-orig">${esc(gwOther)}</div>
+        </div>
+        <div class="lang-pills">
+          ${gw.langs.map(l => `<a class="lpill ${l===state.lang?'cur':''}" href="${BASE}/${gw.slug}/${l}/">${l}</a>`).join('')}
+        </div>
+        <div class="spot-actions">
+          <a class="btn-primary" href="${gwRead}">${esc(L.heroCta)} →</a>
+          <a class="btn-ghost" href="${gwEpub}">${esc(L.epub)}</a>
+          <a class="btn-ghost" href="${gwPdf}">${esc(L.pdf)}</a>
+        </div>
+      `;
+
+      // Filters
+      const filters = [
+        ['all', `${L.filterAll} (${BOOKS.length})`],
+        ['multi', `${L.filterMulti} (${totalMulti})`],
+        ['independent', `${L.filterIntro} (${BOOKS.filter(b => b.collection === 'independent').length})`],
+        ['tarid', `${L.filterTarid} (${BOOKS.filter(b => b.collection === 'tarid').length})`],
+        ['ghaemiyeh', `${L.filterGhaemiyeh} (${BOOKS.filter(b => b.collection === 'ghaemiyeh').length})`],
+      ];
+      const chipsEl = document.getElementById('filter-chips');
+      chipsEl.innerHTML = filters.map(([id, lbl]) =>
+        `<button type="button" class="chip ${state.filter===id?'active':''}" data-filter="${id}">${esc(lbl)}</button>`
+      ).join('');
+      chipsEl.querySelectorAll('.chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.filter = btn.dataset.filter;
+          renderAll();
+        });
+      });
+
+      renderGrid();
+    }
+
+    function renderGrid() {
+      const L = UI[state.lang] || UI.en;
+      const q = state.q.trim().toLowerCase();
+      const filtered = BOOKS.filter(b => {
+        if (state.filter === 'multi' && b.langs.length < 12) return false;
+        if (state.filter === 'independent' && b.collection !== 'independent') return false;
+        if (state.filter === 'tarid' && b.collection !== 'tarid') return false;
+        if (state.filter === 'ghaemiyeh' && b.collection !== 'ghaemiyeh') return false;
+        if (q) {
+          const hay = [b.slug, b.titleEn, b.titleOrig, b.author, ...Object.values(b.titles || {})].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const grid = document.getElementById('book-grid');
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state">${esc(L.noResults)}</div>`;
+        return;
+      }
+
+      const colLabel = {
+        independent: L.colIndependent,
+        tarid: L.colTarid,
+        ghaemiyeh: L.colGhaemiyeh,
+      };
+
+      grid.innerHTML = filtered.map(b => {
+        const tgtLang = preferredLangForBook(b, state.lang);
+        const title = bookTitleFor(b, state.lang);
+        const sub = bookSubFor(b, state.lang);
+        const readUrl = `${BASE}/${b.slug}/${tgtLang}/`;
+        const epubUrl = `${GH}/${b.slug}/releases/latest/download/${b.slug}-${tgtLang}.epub`;
+        const pdfUrl = `${GH}/${b.slug}/releases/latest/download/${b.slug}-${tgtLang}.pdf`;
+        const repoUrl = `${GH}/${b.slug}`;
+        const metaParts = [];
+        if (b.volumes > 1) metaParts.push(`${b.volumes} ${L.volumes}`);
+        else if (b.chapters) metaParts.push(`${b.chapters} ${L.chapters}`);
+        metaParts.push(`${b.langs.length} ${L.langsCount}`);
+
+        return `
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="badge badge-${b.collection}">${esc(colLabel[b.collection])}</span>
+                <span class="meta-mini">${esc(metaParts.join(' · '))}</span>
+              </div>
+              <h3 class="card-title"><a href="${readUrl}">${esc(title)}</a></h3>
+              ${sub ? `<p class="card-sub">${esc(sub)}</p>` : ''}
+            </div>
+            <div>
+              <div class="lang-pills">
+                ${b.langs.map(l => `<a class="lpill ${l===tgtLang?'cur':''}" href="${BASE}/${b.slug}/${l}/">${l}</a>`).join('')}
+              </div>
+              <div class="card-actions" style="margin-top:12px;">
+                <a class="act act-read" href="${readUrl}">${esc(L.readOnline)}</a>
+                <a class="act" href="${epubUrl}">${esc(L.epub)}</a>
+                <a class="act" href="${pdfUrl}">${esc(L.pdf)}</a>
+                <a class="act" href="${repoUrl}" target="_blank" rel="noopener">${esc(L.repo)}</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Boot
+    initTheme();
+    state.lang = detectLang();
+    const sel = document.getElementById('lang-select');
+    sel.innerHTML = Object.entries(LANG_LABELS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+    sel.value = state.lang;
+    sel.addEventListener('change', () => {
+      state.lang = sel.value;
+      localStorage.setItem('openshialib_lang', state.lang);
+      const u = new URL(location.href);
+      u.searchParams.set('lang', state.lang);
+      history.replaceState(null, '', u);
+      renderAll();
+    });
+    document.getElementById('theme-btn').addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('openshialib_theme', next);
+    });
+    document.getElementById('search-input').addEventListener('input', e => {
+      state.q = e.target.value;
+      renderGrid();
+    });
+    renderAll();
+  </script>
+</body>
+</html>
